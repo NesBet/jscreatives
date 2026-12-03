@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SiteCredit } from "@/components/layout/site-credit";
 
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
@@ -18,6 +19,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
           <span>&copy; All rights Reserved 2026</span>
         </p>
       </footer>
+      <SiteCredit />
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { FooterCreditReveal } from "@/components/layout/footer-credit";
 import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
 
 const standaloneRoutes = ["/admin", "/login", "/register"];
@@ -29,7 +30,10 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <main id="main-content" className="min-h-screen">
         {children}
       </main>
-      <Footer />
+      <div data-footer-credit>
+        <Footer />
+        <FooterCreditReveal />
+      </div>
       <WhatsAppFloat />
     </>
   );
