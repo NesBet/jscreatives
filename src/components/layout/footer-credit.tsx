@@ -4,8 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { SiteCredit } from "@/components/layout/site-credit";
 
 const REVEAL_THRESHOLD = 140;
-const CREDIT_HEIGHT = 48;
+const CREDIT_HEIGHT = 36;
 const WHEEL_RESET_MS = 180;
+const COLLAPSE_SCROLL_DISTANCE = 18;
 
 export function FooterCreditReveal() {
   const [revealed, setRevealed] = useState(false);
@@ -46,6 +47,40 @@ export function FooterCreditReveal() {
     setPulling(false);
     setHeight(0);
   }, []);
+
+  const collapse = useCallback(() => {
+    revealedRef.current = false;
+    wheelDistanceRef.current = 0;
+    touchStartYRef.current = null;
+    if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+    setPulling(false);
+    setRevealed(false);
+    setHeight(0);
+  }, []);
+
+  useEffect(() => {
+    if (!revealed) return;
+
+    let lastScrollY = window.scrollY;
+    let upwardDistance = 0;
+
+    const handleScroll = () => {
+      const nextScrollY = window.scrollY;
+      const delta = nextScrollY - lastScrollY;
+
+      if (delta < 0) {
+        upwardDistance += Math.abs(delta);
+        if (upwardDistance >= COLLAPSE_SCROLL_DISTANCE) collapse();
+      } else if (delta > 0) {
+        upwardDistance = 0;
+      }
+
+      lastScrollY = nextScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [collapse, revealed]);
 
   useEffect(() => {
     if (height === 0) return;
@@ -137,7 +172,8 @@ export function FooterCreditReveal() {
       className="overflow-hidden bg-gold"
       style={{
         height,
-        transition: pulling ? "none" : "height 320ms cubic-bezier(0.16, 1, 0.3, 1)",
+        transition:
+          pulling || revealed ? "none" : "height 320ms cubic-bezier(0.16, 1, 0.3, 1)",
       }}
       aria-hidden={!revealed}
       inert={!revealed}

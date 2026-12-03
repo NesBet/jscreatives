@@ -1,7 +1,7 @@
 export function SiteCredit() {
   return (
-    <div className="flex h-12 items-center justify-center bg-gold px-4 text-center text-white">
-      <p className="text-[11px] font-medium tracking-[0.06em] text-white sm:text-xs">
+    <div className="flex h-9 items-center justify-center bg-gold px-4 text-center text-white">
+      <p className="text-[10px] font-medium tracking-[0.06em] text-white sm:text-[11px]">
         Powered by{" "}
         <a
           href="https://palsemation.pulsemationltd.workers.dev/"
