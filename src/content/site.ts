@@ -34,6 +34,7 @@ export const site = {
   city: "Nairobi",
   country: "Kenya",
   location: "Ramogi House, Luthuli Avenue, 3rd Floor, Room 319, Nairobi, Kenya",
+  mapUrl: "https://maps.app.goo.gl/Bapufz9LULTiqvby7",
   locationNote: "Serving brands across Kenya and East Africa.",
   hours: [
     { days: "Monday to Friday", time: "8:00 AM to 6:00 PM" },

@@ -53,10 +53,15 @@ export function Header() {
         >
           <div className="container-wide flex h-9 items-center justify-between text-[10px] font-medium uppercase tracking-[0.16em] text-paper/65">
             <div className="flex items-center gap-5">
-              <span className="inline-flex items-center gap-1.5">
+              <a
+                href={site.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-paper"
+              >
                 <MapPin className="h-3 w-3 text-gold-soft" strokeWidth={1.6} />
                 {site.shortLocation}
-              </span>
+              </a>
               <span className="hidden items-center gap-1.5 lg:inline-flex">
                 <span className="h-1 w-1 rounded-full bg-gold-soft/70" />
                 Mon–Fri, 8am–6pm
@@ -225,10 +230,15 @@ export function Header() {
               <Mail className="h-4 w-4 text-gold" strokeWidth={1.6} />
               {site.email}
             </a>
-            <span className="inline-flex items-center gap-2">
+            <a
+              href={site.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 hover:text-ink"
+            >
               <MapPin className="h-4 w-4 text-gold" strokeWidth={1.6} />
               {site.location}
-            </span>
+            </a>
             <a
               href={whatsappUrl}
               target="_blank"

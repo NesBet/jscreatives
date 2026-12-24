@@ -117,7 +117,16 @@ export default async function AboutPage() {
                 <p className="text-[10px] font-semibold uppercase tracking-[0.17em] text-gold-deep">
                   Based in
                 </p>
-                <p className="mt-2 text-sm text-ink">{site.location}</p>
+                <p className="mt-2 text-sm text-ink">
+                  <a
+                    href={site.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-gold-deep"
+                  >
+                    {site.location}
+                  </a>
+                </p>
               </div>
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.17em] text-gold-deep">

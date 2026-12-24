@@ -111,7 +111,14 @@ export function Footer() {
               <span className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" strokeWidth={1.5} />
                 <span>
-                  {site.location}
+                  <a
+                    href={site.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-gold-soft"
+                  >
+                    {site.location}
+                  </a>
                   <span className="mt-1 block text-xs text-paper/40">{site.locationNote}</span>
                 </span>
               </span>
@@ -152,7 +159,16 @@ export function Footer() {
             <span className="h-1 w-1 rounded-full bg-gold" />
             {site.tagline}
           </p>
-          <p>{site.location}</p>
+          <p>
+            <a
+              href={site.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-gold-soft"
+            >
+              {site.location}
+            </a>
+          </p>
         </div>
       </div>
     </footer>

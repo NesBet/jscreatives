@@ -123,7 +123,14 @@ export default function ContactPage() {
                   <span className="block text-[9.5px] font-semibold uppercase tracking-[0.17em] text-stone">
                     Find us
                   </span>
-                  <span className="mt-1 block text-[14px] text-ink">{site.location}</span>
+                  <a
+                    href={site.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 block text-[14px] text-ink transition-colors hover:text-gold-deep"
+                  >
+                    {site.location}
+                  </a>
                   <span className="mt-1 block text-[11px] text-stone">{site.locationNote}</span>
                 </span>
               </div>
