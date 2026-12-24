@@ -4,13 +4,25 @@ import { usePathname } from "next/navigation";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { FooterCreditReveal } from "@/components/layout/footer-credit";
+import { PageTransition } from "@/components/layout/page-transition";
 import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
 
 const standaloneRoutes = ["/admin", "/login", "/register"];
+const footerlessRoutes = [
+  "/about",
+  "/services",
+  "/products",
+  "/portfolio",
+  "/how-it-works",
+  "/quote",
+];
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const standalone = standaloneRoutes.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
+  );
+  const hideFooter = footerlessRoutes.some(
     (route) => pathname === route || pathname.startsWith(`${route}/`)
   );
 
@@ -27,12 +39,14 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <Header />
-      <main id="main-content" className="min-h-screen">
-        {children}
-      </main>
-      <div data-footer-credit>
-        <Footer />
-        <FooterCreditReveal />
+      <PageTransition key={pathname}>
+        <main id="main-content" className="min-h-screen">
+          {children}
+        </main>
+      </PageTransition>
+      <div data-footer-credit key={`footer-${pathname}`}>
+        {!hideFooter && <Footer />}
+        <FooterCreditReveal hasFooter={!hideFooter} />
       </div>
       <WhatsAppFloat />
     </>

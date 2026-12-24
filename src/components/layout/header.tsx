@@ -44,6 +44,7 @@ export function Header() {
           "sticky top-0 z-50 w-full border-b bg-paper/92 backdrop-blur-md transition-shadow duration-500",
           scrolled ? "border-line shadow-[0_8px_30px_-24px_rgba(23,22,20,0.5)]" : "border-transparent"
         )}
+        style={{ viewTransitionName: "site-header" }}
       >
         <div
           className={cn(

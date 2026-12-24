@@ -8,7 +8,7 @@ const CREDIT_HEIGHT = 36;
 const WHEEL_RESET_MS = 180;
 const COLLAPSE_SCROLL_DISTANCE = 18;
 
-export function FooterCreditReveal() {
+export function FooterCreditReveal({ hasFooter = true }: { hasFooter?: boolean }) {
   const [revealed, setRevealed] = useState(false);
   const [height, setHeight] = useState(0);
   const [pulling, setPulling] = useState(false);
@@ -97,7 +97,8 @@ export function FooterCreditReveal() {
       window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
 
     const isFooterEvent = (target: EventTarget | null) =>
-      target instanceof Element && target.closest("[data-footer-credit]") !== null;
+      !hasFooter ||
+      (target instanceof Element && target.closest("[data-footer-credit]") !== null);
 
     const handleWheel = (event: WheelEvent) => {
       if (
@@ -165,7 +166,7 @@ export function FooterCreditReveal() {
       window.removeEventListener("touchcancel", handleTouchEnd);
       if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
     };
-  }, [resetPull, setPull]);
+  }, [hasFooter, resetPull, setPull]);
 
   return (
     <div

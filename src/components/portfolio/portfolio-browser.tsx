@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { startTransition, useEffect, useMemo, useState, ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
@@ -40,6 +40,10 @@ export function PortfolioBrowser({
   const [category, setCategory] = useState<PortfolioCategory | "All">("All");
   const [selected, setSelected] = useState<BrowserItem | null>(null);
 
+  const selectCategory = (nextCategory: PortfolioCategory | "All") => {
+    startTransition(() => setCategory(nextCategory));
+  };
+
   const filtered = useMemo(
     () =>
       category === "All"
@@ -66,7 +70,7 @@ export function PortfolioBrowser({
         <div className="container-wide flex items-center gap-1 overflow-x-auto py-4 no-scrollbar">
           <button
             type="button"
-            onClick={() => setCategory("All")}
+            onClick={() => selectCategory("All")}
             className={cn(
               "shrink-0 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors",
               category === "All"
@@ -80,7 +84,7 @@ export function PortfolioBrowser({
             <button
               key={entry}
               type="button"
-              onClick={() => setCategory(entry)}
+              onClick={() => selectCategory(entry)}
               className={cn(
                 "shrink-0 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors",
                 category === entry
@@ -105,61 +109,63 @@ export function PortfolioBrowser({
           </p>
         </div>
 
-        <div className="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3">
-          {filtered.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setSelected(item)}
-              className="group mb-5 block w-full break-inside-avoid text-left"
-              aria-label={`View project: ${item.title}`}
-            >
-              <div
-                className={cn(
-                  "relative overflow-hidden bg-charcoal",
-                  aspectClass[item.size ?? "normal"]
-                )}
+        <ViewTransition key={category} name="portfolio-grid" share="auto" enter="auto" default="none">
+          <div className="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3">
+            {filtered.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelected(item)}
+                className="group mb-5 block w-full break-inside-avoid text-left"
+                aria-label={`View project: ${item.title}`}
               >
-                {item.media ? (
-                  <SiteMedia
-                    media={{ ...item.media, altText: `${item.title} — ${item.client}` }}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    videoControls={false}
-                    interactive={false}
-                    className="transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
-                  />
-                ) : (
-                  <Image
-                    src={item.image}
-                    alt={`${item.title} — ${item.client}`}
-                    fill
-                    loading="lazy"
-                    decoding="async"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-90" />
-                <span className="absolute left-3 top-3 bg-paper/90 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-ink">
-                  {item.category}
-                </span>
-                <span className="absolute bottom-3 right-3 flex h-9 w-9 translate-y-1 items-center justify-center bg-paper text-ink opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
-              </div>
-              <div className="mt-3 flex items-start justify-between gap-4 border-t border-line pt-3">
-                <div>
-                  <h3 className="font-display text-[17px] font-medium leading-snug tracking-[-0.02em] text-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-[11px] text-stone">
-                    {item.client} · {item.year}
-                  </p>
+                <div
+                  className={cn(
+                    "relative overflow-hidden bg-charcoal",
+                    aspectClass[item.size ?? "normal"]
+                  )}
+                >
+                  {item.media ? (
+                    <SiteMedia
+                      media={{ ...item.media, altText: `${item.title} — ${item.client}` }}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      videoControls={false}
+                      interactive={false}
+                      className="transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
+                    />
+                  ) : (
+                    <Image
+                      src={item.image}
+                      alt={`${item.title} — ${item.client}`}
+                      fill
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-90" />
+                  <span className="absolute left-3 top-3 bg-paper/90 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-ink">
+                    {item.category}
+                  </span>
+                  <span className="absolute bottom-3 right-3 flex h-9 w-9 translate-y-1 items-center justify-center bg-paper text-ink opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
                 </div>
-              </div>
-            </button>
-          ))}
-        </div>
+                <div className="mt-3 flex items-start justify-between gap-4 border-t border-line pt-3">
+                  <div>
+                    <h3 className="font-display text-[17px] font-medium leading-snug tracking-[-0.02em] text-ink">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-[11px] text-stone">
+                      {item.client} · {item.year}
+                    </p>
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </ViewTransition>
       </div>
 
       {selected && (
