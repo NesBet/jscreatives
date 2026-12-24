@@ -163,7 +163,7 @@ export async function POST(request: Request) {
         success: true,
         id: quote.id,
         message:
-          'Your quote request has been received. Our team will review it and respond within one business day.',
+          'Your quotation request has been received. Our team will review it and prepare a response.',
       },
       { status: 201 }
     )

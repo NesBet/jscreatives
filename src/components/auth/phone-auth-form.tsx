@@ -431,7 +431,7 @@ export function PhoneAuthForm({ initialStep = 'phone' }: PhoneAuthFormProps) {
                 Create Account
               </h1>
               <p className="mt-2 text-center text-sm text-slate-400" style={fade(120)}>
-                Join JSCREATIVES today
+                Join JS CREATIVES today
               </p>
 
               {error && (

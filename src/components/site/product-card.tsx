@@ -16,7 +16,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
   const price =
     product.basePrice > 0
       ? `From KES ${new Intl.NumberFormat("en-KE").format(product.basePrice)}`
-      : "Request a quote";
+      : "Request a Quotation";
 
   return (
     <Link

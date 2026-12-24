@@ -7,7 +7,7 @@ const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
-  console.log('Starting JsCreatives seed...\n');
+  console.log('Starting JS CREATIVES seed...\n');
 
   console.log('Clearing existing catalogue and enquiry data...');
   await prisma.auditLog.deleteMany();
@@ -30,13 +30,13 @@ async function main() {
     where: { phone: '+254780237794' },
     update: {
       email: 'admin@jscreatives.com',
-      name: 'JSCREATIVES Admin',
+      name: 'JS CREATIVES Admin',
       role: 'ADMIN',
     },
     create: {
       phone: '+254780237794',
       email: 'admin@jscreatives.com',
-      name: 'JSCREATIVES Admin',
+      name: 'JS CREATIVES Admin',
       hashedPassword: defaultHash,
       role: 'ADMIN',
       emailVerified: new Date(),
@@ -70,7 +70,7 @@ async function main() {
       data: {
         productId: product.id,
         url: config.image,
-        altText: `${config.name} by JsCreatives`,
+        altText: `${config.name} by JS CREATIVES`,
         sortOrder: 0,
       },
     });

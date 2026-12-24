@@ -2,10 +2,9 @@ export const PRODUCT_CATEGORIES = [
   'APPAREL_CLOTHING',
   'OFFICE_STATIONERY',
   'PROMOTIONAL_MERCHANDISE',
-  'BAGS_ACCESSORIES',
   'MARKETING_MATERIALS',
-  'EVENT_BRANDING',
   'PERSONALIZED_GIFTS',
+  'BAGS_ACCESSORIES',
 ] as const
 
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number]
@@ -14,10 +13,9 @@ export const CATEGORY_LABELS: Record<ProductCategory, string> = {
   APPAREL_CLOTHING: 'Apparel & Clothing',
   OFFICE_STATIONERY: 'Office & Corporate Stationery',
   PROMOTIONAL_MERCHANDISE: 'Promotional Merchandise',
-  BAGS_ACCESSORIES: 'Bags & Accessories',
-  MARKETING_MATERIALS: 'Marketing & Advertising Materials',
-  EVENT_BRANDING: 'Event Branding',
-  PERSONALIZED_GIFTS: 'Personalized Gifts',
+  MARKETING_MATERIALS: 'Marketing & Display Materials',
+  PERSONALIZED_GIFTS: 'Corporate & Personalized Gifts',
+  BAGS_ACCESSORIES: 'Packaging & Print Products',
 }
 
 export const PRINT_METHODS = [
@@ -46,19 +44,17 @@ export const PRINT_METHOD_LABELS: Record<PrintMethodValue, string> = {
 
 export const CATEGORY_DESCRIPTIONS: Record<ProductCategory, string> = {
   APPAREL_CLOTHING:
-    'T-shirts, polos, hoodies, caps and workwear finished with print or embroidery.',
+    'Customized T-shirts, polo shirts, hoodies, corporate shirts, overalls, dustcoats, aprons and reflective wear.',
   OFFICE_STATIONERY:
-    'Business cards, letterheads, notebooks and diaries with an exacting finish.',
+    'Business cards, notebooks, diaries, pens, letterheads, folders, envelopes and other essential office materials.',
   PROMOTIONAL_MERCHANDISE:
-    'Pens, lanyards, drinkware and everyday items that keep your brand within reach.',
-  BAGS_ACCESSORIES:
-    'Tote bags, non-woven bags, kraft bags and accessories built for daily use.',
+    'Branded mugs, water bottles, caps, tote bags, keyholders, wristbands and promotional accessories.',
   MARKETING_MATERIALS:
-    'Banners, stickers and display graphics that make your campaign visible.',
-  EVENT_BRANDING:
-    'Backdrops, delegate kits and event displays produced for a complete brand experience.',
+    'Roll-up banners, posters, stickers, branded flags, backdrops and large-format graphics.',
   PERSONALIZED_GIFTS:
-    'Curated gift sets and personalized pieces for clients, staff and milestone moments.',
+    'Customized gift sets, executive merchandise, branded accessories and personalized products for clients, employees and business partners.',
+  BAGS_ACCESSORIES:
+    'Customized packaging, labels, product stickers, branded boxes and other printed materials designed to enhance product presentation.',
 }
 
 export const PRODUCT_PER_PAGE = 12

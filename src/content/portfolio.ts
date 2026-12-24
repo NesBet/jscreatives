@@ -1,11 +1,11 @@
 export const portfolioCategories = [
-  "Apparel Branding",
-  "Corporate Merchandise",
-  "Office Branding",
-  "Printing Projects",
+  "Corporate Branding",
+  "Apparel & Merchandise",
+  "Promotional Printing",
   "Event Branding",
-  "Promotional Products",
-  "Personalized Gifts",
+  "Signage & Large Format",
+  "Customized Gifts",
+  "Packaging & Product Branding",
 ] as const;
 
 export type PortfolioCategory = (typeof portfolioCategories)[number];
@@ -27,7 +27,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "nova-team-kit",
     title: "Team kit and training collection",
     client: "Nova Athletics",
-    category: "Apparel Branding",
+    category: "Apparel & Merchandise",
     image: "/images/brand/work-nova-athletics.jpg",
     description:
       "Sublimated training tees and caps produced for a Nairobi running club, with a coordinated kit that holds its colour through repeated use.",
@@ -38,8 +38,8 @@ export const portfolioItems: PortfolioItem[] = [
   {
     id: "signature-tee",
     title: "Signature branded T-shirt",
-    client: "JsCreatives studio sample",
-    category: "Apparel Branding",
+    client: "JS CREATIVES studio sample",
+    category: "Apparel & Merchandise",
     image: "/images/brand/merch-tee.jpg",
     description:
       "A retail-quality combed cotton tee with a clean screen-printed mark, used as our reference for hand feel and print durability.",
@@ -50,7 +50,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "heavyweight-hoodie",
     title: "Heavyweight corporate hoodie",
     client: "Studio sample",
-    category: "Apparel Branding",
+    category: "Apparel & Merchandise",
     image: "/images/brand/merch-hoodie.jpg",
     description:
       "A 320gsm fleece hoodie with an embroidered chest mark, produced for teams that need a warm layer that still looks considered.",
@@ -62,7 +62,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "polo-uniform",
     title: "Front-of-house polo uniforms",
     client: "Hospitality client",
-    category: "Apparel Branding",
+    category: "Apparel & Merchandise",
     image: "/images/brand/merch-polo.jpg",
     description:
       "Embroidered pique polos for a customer-facing team, finished with a durable logo that keeps its shape through weekly laundering.",
@@ -73,7 +73,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "orbit-launch-merch",
     title: "Launch event merchandise",
     client: "Orbit Tech",
-    category: "Corporate Merchandise",
+    category: "Event Branding",
     image: "/images/brand/work-orbit-tech.jpg",
     description:
       "A coordinated launch collection including tees, caps and delegate cards for a technology summit in Nairobi.",
@@ -85,7 +85,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "corporate-gift-box",
     title: "Curated corporate gift box",
     client: "Executive client gifting",
-    category: "Corporate Merchandise",
+    category: "Customized Gifts",
     image: "/images/brand/merch-box.jpg",
     description:
       "A branded mailer box assembled for end-of-year client gifting, with a notebook, pen and drinkware inside.",
@@ -96,7 +96,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "branded-notebook",
     title: "Softcover branded notebooks",
     client: "Conference stationery",
-    category: "Corporate Merchandise",
+    category: "Promotional Printing",
     image: "/images/brand/merch-notebook.jpg",
     description:
       "Lay-flat notebooks with a printed cover and elastic closure, produced for a conference delegate pack.",
@@ -108,7 +108,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "steel-bottle",
     title: "Insulated branded bottles",
     client: "Corporate wellness client",
-    category: "Corporate Merchandise",
+    category: "Customized Gifts",
     image: "/images/brand/merch-bottle.jpg",
     description:
       "Double-wall steel bottles with a UV-printed brand mark, used in a staff wellness and client gifting programme.",
@@ -119,7 +119,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "mara-signage",
     title: "Storefront signage and graphics",
     client: "Mara & Co.",
-    category: "Office Branding",
+    category: "Corporate Branding",
     image: "/images/brand/work-mara-co.jpg",
     description:
       "A storefront signage system with window graphics and an exterior brand mark designed for visibility from the street.",
@@ -131,7 +131,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "lumen-stationery",
     title: "Stationery and print collateral",
     client: "Lumen Studio",
-    category: "Office Branding",
+    category: "Corporate Branding",
     image: "/images/brand/work-lumen-studio.jpg",
     description:
       "A coordinated stationery suite covering letterheads, cards and presentation folders for a creative studio.",
@@ -142,7 +142,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "letterhead-suite",
     title: "Letterheads and envelopes",
     client: "Professional services client",
-    category: "Office Branding",
+    category: "Corporate Branding",
     image: "/images/brand/merch-letterhead.jpg",
     description:
       "Uncoated letterheads and envelopes printed to match an existing brand guide, with a tactile finish that suits everyday correspondence.",
@@ -153,7 +153,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "business-cards",
     title: "Premium business cards",
     client: "Consulting firm",
-    category: "Office Branding",
+    category: "Corporate Branding",
     image: "/images/brand/merch-cards.jpg",
     description:
       "Heavyweight cards with a crisp offset finish and clean edges, produced for a client-facing consulting team.",
@@ -164,7 +164,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "kiri-packaging",
     title: "Retail packaging and cups",
     client: "Kiri Coffee",
-    category: "Printing Projects",
+    category: "Packaging & Product Branding",
     image: "/images/brand/work-kiri-coffee.jpg",
     description:
       "Coffee bags, labels and takeaway cups produced as one retail system, with colour matched across materials.",
@@ -176,7 +176,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "asali-labels",
     title: "Labels and shelf presence",
     client: "Asali Botanics",
-    category: "Printing Projects",
+    category: "Packaging & Product Branding",
     image: "/images/brand/work-asali-botanics.jpg",
     description:
       "A label system designed to hold its own on a crowded retail shelf, with clear hierarchy and a premium finish.",
@@ -187,7 +187,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "sticker-pack",
     title: "Die-cut vinyl stickers",
     client: "Campaign giveaway",
-    category: "Printing Projects",
+    category: "Promotional Printing",
     image: "/images/brand/merch-stickers.jpg",
     description:
       "Weather-resistant vinyl stickers with a matte laminate, produced for a campaign that needed durable giveaways.",
@@ -198,7 +198,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "pull-up-banner",
     title: "Pull-up banner system",
     client: "Exhibition client",
-    category: "Printing Projects",
+    category: "Signage & Large Format",
     image: "/images/brand/merch-banner.jpg",
     description:
       "A retractable banner with a weighted base and a wrinkle-resistant print, built to be reused across events.",
@@ -233,7 +233,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "event-backdrop",
     title: "Event backdrop and display",
     client: "Product launch",
-    category: "Event Branding",
+    category: "Signage & Large Format",
     image: "/images/brand/merch-banner.jpg",
     description:
       "A large-format backdrop and matching pull-up display produced for a product launch and exhibition stand.",
@@ -245,7 +245,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "non-woven-tote",
     title: "Non-woven campaign bags",
     client: "Community programme",
-    category: "Promotional Products",
+    category: "Apparel & Merchandise",
     image: "/images/brand/merch-tote.jpg",
     description:
       "Reusable non-woven bags screen printed for a community awareness campaign, chosen for cost and repeat use.",
@@ -256,7 +256,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "kraft-retail-bag",
     title: "Branded kraft retail bags",
     client: "Retail client",
-    category: "Promotional Products",
+    category: "Packaging & Product Branding",
     image: "/images/brand/merch-kraft-bag.jpg",
     description:
       "Recyclable kraft bags with twisted handles and a one-colour print, used at a retail counter and pop-up.",
@@ -267,7 +267,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "branded-pen",
     title: "Customized gel pens",
     client: "Conference giveaway",
-    category: "Promotional Products",
+    category: "Promotional Printing",
     image: "/images/brand/merch-pen.jpg",
     description:
       "Soft-touch gel pens with a one-colour logo print, produced as a high-retention conference giveaway.",
@@ -278,7 +278,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "embroidered-cap",
     title: "Embroidered branded caps",
     client: "Sports club",
-    category: "Promotional Products",
+    category: "Apparel & Merchandise",
     image: "/images/brand/merch-cap.jpg",
     description:
       "Six-panel structured caps with an embroidered club mark, produced in team colours for training and events.",
@@ -290,7 +290,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "ceramic-mug",
     title: "Branded ceramic mugs",
     client: "Client thank-you gift",
-    category: "Personalized Gifts",
+    category: "Customized Gifts",
     image: "/images/brand/merch-mug.jpg",
     description:
       "Glazed ceramic mugs with a full-colour wrap, produced as a simple, useful gift for clients and staff.",
@@ -301,7 +301,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "gift-box-set",
     title: "Personalized gift box set",
     client: "Executive gifting",
-    category: "Personalized Gifts",
+    category: "Customized Gifts",
     image: "/images/brand/merch-box.jpg",
     description:
       "A branded gift box curated with a notebook, pen and mug, finished with a printed sleeve and ribbon.",
@@ -313,7 +313,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "notebook-pen-set",
     title: "Notebook and pen set",
     client: "Staff welcome pack",
-    category: "Personalized Gifts",
+    category: "Customized Gifts",
     image: "/images/brand/merch-notebook.jpg",
     description:
       "A softcover notebook paired with a branded pen, produced as part of a new-staff welcome pack.",

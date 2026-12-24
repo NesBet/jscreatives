@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Meet JsCreatives, a Nairobi printing and branding studio helping individuals, businesses, organizations and institutions bring their ideas to life.",
+    "Meet JS CREATIVES, a Nairobi creative design, printing and branding company helping businesses, institutions and individuals communicate their identity with distinction.",
   alternates: { canonical: "/about" },
 };
 
@@ -26,21 +26,22 @@ export default async function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About JsCreatives"
+        eyebrow="About JS CREATIVES"
         title={
           <>
-            A studio built on the belief
+            Beyond Printing.
             <br />
-            that brands should feel <span className="text-gold-deep">real.</span>
+            Building Brands That <span className="text-gold-deep">Stand Out.</span>
           </>
         }
         description={
           <>
             <p>
-              JsCreatives is a printing, branding and creative solutions company
-              based in Nairobi, Kenya. We help people and organizations turn ideas
-              into well-designed, well-produced things they are proud to put their
-              name on.
+              JS CREATIVES is a creative design, printing and branding solutions
+              company based in Nairobi, Kenya. We partner with businesses,
+              corporate organizations, institutions, entrepreneurs and individuals
+              to deliver high-quality visual communication and customized brand
+              solutions.
             </p>
             <p className="mt-4">
               Our work sits where design meets production: identity, print,
@@ -52,10 +53,10 @@ export default async function AboutPage() {
         media={hero}
       >
         <SiteButton href="/quote" variant="ink">
-          Start a project
+          Request a Quotation
         </SiteButton>
-        <SiteButton href="/portfolio" variant="outline">
-          See our work
+        <SiteButton href="/services" variant="outline">
+          Explore Our Services
         </SiteButton>
       </PageHero>
 
@@ -70,10 +71,10 @@ export default async function AboutPage() {
             </h2>
             <div className="mt-8 border-l border-gold/50 pl-5">
               <p className="font-display text-lg font-normal italic leading-snug text-ink-soft">
-                &ldquo;{site.tagline}&rdquo;
+                &ldquo;{site.promise}&rdquo;
               </p>
               <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone">
-                The JsCreatives promise
+                The JS CREATIVES promise
               </p>
             </div>
           </Reveal>
@@ -81,24 +82,33 @@ export default async function AboutPage() {
           <Reveal className="lg:col-span-7" delay={100}>
             <div className="space-y-5 text-[15px] leading-[1.85] text-stone">
               <p>
-                JsCreatives was built around a simple observation: a brand is
+                JS CREATIVES was built around a simple observation: a brand is
                 experienced through the things people touch. The shirt a team wears,
                 the card a client keeps, the packaging a customer opens, the sign
                 above a door. These are not small details. They are the brand.
               </p>
               <p>
-                That is why we bring creative direction, print and production
-                together under one roof. Instead of passing your project between a
-                designer, a printer and a supplier, you work with one studio that
-                understands the whole picture and stays accountable from proof to
-                delivery.
+                We believe that every brand has a story worth telling and that how
+                it is presented matters. Our approach combines creativity,
+                technical expertise and attention to detail to transform concepts
+                into professional brand assets that communicate value, build
+                recognition and inspire confidence.
               </p>
               <p>
-                Our clients include businesses, startups, organizations and
-                institutions across Kenya and East Africa. Some come to us with a
-                finished logo. Others come with a rough idea on a phone note. We
-                meet both at the same place: a clear plan, a fair quotation and a
-                finished piece that feels considered.
+                From corporate stationery and promotional materials to branded
+                apparel, large-format printing, signage, packaging and customized
+                merchandise, we provide integrated solutions tailored to diverse
+                branding and communication needs. Instead of passing your project
+                between a designer, a printer and a supplier, you work with one
+                studio that understands the whole picture and stays accountable
+                from proof to delivery.
+              </p>
+              <p>
+                Our clients include SMEs, corporates, NGOs, institutions,
+                entrepreneurs and individuals across Kenya and East Africa. Our
+                commitment is simple: to deliver exceptional quality, dependable
+                service and creative solutions that help every brand make a
+                meaningful impression.
               </p>
             </div>
 
@@ -113,7 +123,7 @@ export default async function AboutPage() {
                 <p className="text-[10px] font-semibold uppercase tracking-[0.17em] text-gold-deep">
                   Working with
                 </p>
-                <p className="mt-2 text-sm text-ink">Businesses &amp; institutions</p>
+                <p className="mt-2 text-sm text-ink">SMEs, corporates, NGOs &amp; institutions</p>
               </div>
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.17em] text-gold-deep">
@@ -138,7 +148,7 @@ export default async function AboutPage() {
                   A bigger <span className="text-gold-deep">vision.</span>
                 </>
               }
-              description="We are not here to be the loudest studio in the room. We are here to be the one clients trust with the work that represents them."
+              description="We are guided by a clear mission and a bigger vision for how brands show up across Kenya and beyond."
             />
           </Reveal>
 
@@ -152,10 +162,7 @@ export default async function AboutPage() {
                   Our mission
                 </h3>
                 <p className="mt-4 max-w-xl text-[14px] leading-[1.85] text-stone">
-                  To help individuals, businesses, organizations and institutions
-                  bring their ideas to life through quality printing, professional
-                  branding, customized merchandise and thoughtful creative
-                  solutions, delivered with consistency and care.
+                  {site.mission}
                 </p>
               </div>
             </Reveal>
@@ -169,9 +176,7 @@ export default async function AboutPage() {
                   Our vision
                 </h3>
                 <p className="mt-4 max-w-xl text-[14px] leading-[1.85] text-stone">
-                  To be the trusted partner brands turn to when they want to stand
-                  out, show up professionally and be remembered, across Kenya and
-                  beyond.
+                  {site.vision}
                 </p>
               </div>
             </Reveal>
@@ -230,11 +235,11 @@ export default async function AboutPage() {
 
           <div className="lg:col-span-7">
             <Reveal>
-              <p className="eyebrow">Why clients choose us</p>
+              <p className="eyebrow">Why Choose JS CREATIVES</p>
               <h2 className="display-title mt-6 max-w-2xl text-ink">
-                A partner who handles
+                Excellence in
                 <br />
-                the <span className="text-gold-deep">details.</span>
+                Every <span className="text-gold-deep">Detail.</span>
               </h2>
             </Reveal>
 
@@ -262,7 +267,7 @@ export default async function AboutPage() {
               href="/how-it-works"
               className="link-line mt-8 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink"
             >
-              How we work
+              How It Works
               <ArrowUpRight className="h-3.5 w-3.5 text-gold" />
             </Link>
           </div>
@@ -272,19 +277,19 @@ export default async function AboutPage() {
       <section className="py-16 lg:py-20">
         <div className="container-wide flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div>
-            <p className="eyebrow">Work with us</p>
+            <p className="eyebrow">Contact Us</p>
             <h2 className="display-subtitle mt-5 max-w-2xl text-ink">
-              Bring us your next idea.
+              Let&apos;s Build a Brand Presence
               <br />
-              We will help it <span className="text-gold-deep">land.</span>
+              That <span className="text-gold-deep">Commands Attention.</span>
             </h2>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <SiteButton href="/quote" variant="ink" size="lg">
-              Request a quote
+              Request a Quotation
             </SiteButton>
             <SiteButton href="/contact" variant="outline" size="lg">
-              Contact us
+              Talk to Our Team
             </SiteButton>
           </div>
         </div>

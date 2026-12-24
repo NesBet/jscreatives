@@ -72,7 +72,7 @@ export async function POST(request: Request) {
       {
         success: true,
         message:
-          'Your message has been received. Our team will get back to you within one business day.',
+          'Your message has been received. Our team will review your enquiry and get back to you.',
       },
       { status: 200 }
     )

@@ -32,7 +32,7 @@ export function SiteMedia({
   videoControls = true,
   interactive = true,
 }: SiteMediaProps) {
-  const label = media.altText || "JsCreatives media";
+  const label = media.altText || "JS CREATIVES media";
   const interactionClass = interactive ? undefined : "pointer-events-none";
 
   if (media.embedUrl) {

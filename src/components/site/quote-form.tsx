@@ -76,7 +76,7 @@ export function QuoteForm({ defaults = {} }: { defaults?: QuoteDefaults }) {
           result.details && typeof result.details === "object"
             ? Object.values(result.details as Record<string, string[]>).flat()[0]
             : undefined;
-        setError(detail || result.error || "We could not submit your quote request. Please try again.");
+        setError(detail || result.error || "We could not submit your quotation request. Please try again.");
         setStatus("idle");
         return;
       }
@@ -101,8 +101,8 @@ export function QuoteForm({ defaults = {} }: { defaults?: QuoteDefaults }) {
           Request received{successName ? `, ${successName.split(" ")[0]}` : ""}.
         </h2>
         <p className="mt-4 max-w-lg text-[14px] leading-[1.85] text-stone">
-          We have your details and artwork reference. Our team will review the brief
-          and come back with a clear quotation, usually within one business day.
+          We have your details and artwork reference. Our team will review the
+          brief and prepare a clear quotation for your project.
         </p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <a
@@ -381,7 +381,7 @@ export function QuoteForm({ defaults = {} }: { defaults?: QuoteDefaults }) {
             </>
           ) : (
             <>
-              Submit quote request
+              Submit Quotation Request
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </>
           )}

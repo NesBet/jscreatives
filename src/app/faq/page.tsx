@@ -9,7 +9,7 @@ const faqs = [
   {
     question: "How do I start a branding or print project?",
     answer:
-      "Send us a brief through the Contact page with what you are launching, the pieces you need, quantities and your deadline. We reply with a scope, production route and quote.",
+      "Send us a brief through the Contact page with what you are launching, the pieces you need, quantities and your deadline. We reply with a scope, production route and quotation.",
   },
   {
     question: "Do you design as well as print?",
@@ -24,7 +24,7 @@ const faqs = [
   {
     question: "Can I order small quantities?",
     answer:
-      "Stock merchandise can be ordered in small quantities through the shop. Custom production runs have minimum order quantities that depend on the item and print method — we will confirm them in your quote.",
+      "Stock merchandise can be ordered in small quantities through the shop. Custom production runs have minimum order quantities that depend on the item and print method — we will confirm them in your quotation.",
   },
   {
     question: "What is your turnaround time?",
@@ -116,7 +116,10 @@ export default function FaqPage() {
             Still have a question?
           </h2>
           <p className="text-slate-400">Tell us what you are working on and we will point you in the right direction.</p>
-          <MagneticButton href="/contact">Contact Us</MagneticButton>
+          <div className="flex flex-wrap justify-center gap-3">
+            <MagneticButton href="/quote">Request a Quotation</MagneticButton>
+            <MagneticButton href="/contact">Contact Us</MagneticButton>
+          </div>
         </div>
 
         <div className="mt-12 text-center">

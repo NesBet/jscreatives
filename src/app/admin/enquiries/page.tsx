@@ -183,7 +183,7 @@ function QuoteRow({
                   {notesSaved && <span className="text-xs text-gold-soft">Saved</span>}
                 </div>
                 <a
-                  href={`mailto:${quote.email}?subject=${encodeURIComponent(`Your quote request with JsCreatives`)}`}
+                  href={`mailto:${quote.email}?subject=${encodeURIComponent(`Your quotation request with JS CREATIVES`)}`}
                   className="mt-4 inline-block text-xs font-semibold text-slate-300 underline decoration-slate-600 underline-offset-4 hover:text-white"
                 >
                   Reply by email
@@ -244,7 +244,7 @@ function MessageRow({
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Message</p>
             <p className="mt-1 whitespace-pre-wrap text-sm text-slate-300">{message.message}</p>
             <a
-              href={`mailto:${message.email}?subject=${encodeURIComponent("Re: Your enquiry with JsCreatives")}`}
+              href={`mailto:${message.email}?subject=${encodeURIComponent("Re: Your enquiry with JS CREATIVES")}`}
               className="mt-4 inline-block text-xs font-semibold text-slate-300 underline decoration-slate-600 underline-offset-4 hover:text-white"
             >
               Reply by email

@@ -6,7 +6,7 @@ import { SiteMedia } from "@/components/site/site-media";
 import { SiteButton } from "@/components/ui/site-button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
-import { detailedProcess } from "@/content/site";
+import { detailedProcess, whatsappUrl } from "@/content/site";
 import { getSiteImageMap, resolveSiteImage } from "@/lib/site-images";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "How It Works",
   description:
-    "See how a JsCreatives project moves from enquiry and quotation to design approval, production, quality check and delivery.",
+    "See how a JS CREATIVES project moves from consultation and briefing to quotation, design approval, production, quality control and delivery.",
   alternates: { canonical: "/how-it-works" },
 };
 
@@ -43,7 +43,7 @@ const prepare = [
 
 const faqs = [
   {
-    question: "Do I need finished artwork to request a quote?",
+    question: "Do I need finished artwork to request a quotation?",
     answer:
       "No. Send what you have, even a rough sketch or reference. We can advise on file setup, prepare a print-ready version and share a mockup for approval before production.",
   },
@@ -72,27 +72,28 @@ export default async function HowItWorksPage() {
   return (
     <>
       <PageHero
-        eyebrow="How it works"
+        eyebrow="How It Works"
         title={
           <>
-            From first message
+            A Seamless Journey
             <br />
-            to final <span className="text-gold-deep">delivery.</span>
+            From Concept to <span className="text-gold-deep">Completion.</span>
           </>
         }
         description={
           <p>
-            A clear, five-step process with no surprises. You always know what is
-            happening, what has been approved and when your order will be ready.
+            We have designed a straightforward process that makes working with us
+            efficient, transparent and convenient. From your first consultation
+            and briefing to collection or delivery, every stage is clear.
           </p>
         }
         media={hero}
       >
         <SiteButton href="/quote" variant="ink">
-          Start your quote
+          Request a Quotation
         </SiteButton>
         <SiteButton href="/contact" variant="outline">
-          Ask a question
+          Talk to Our Team
         </SiteButton>
       </PageHero>
 
@@ -115,12 +116,12 @@ export default async function HowItWorksPage() {
                   Need help now?
                 </p>
                 <a
-                  href="https://wa.me/254780237794"
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="link-line mt-3 inline-flex items-center gap-2 text-[12px] font-medium text-ink"
                 >
-                  Chat with the studio
+                  Chat with JS CREATIVES
                   <ArrowUpRight className="h-3.5 w-3.5 text-gold" />
                 </a>
               </div>
@@ -170,7 +171,7 @@ export default async function HowItWorksPage() {
                   <span className="text-gold-deep">ready.</span>
                 </>
               }
-              description="You do not need everything figured out. These four details help us quote accurately and avoid delays later."
+              description="You do not need everything figured out. These four details help us prepare an accurate quotation and avoid delays later."
             />
           </Reveal>
 
@@ -230,7 +231,7 @@ export default async function HowItWorksPage() {
                 Send us a message
               </Link>
               <Link href="/quote" className="link-line text-ink">
-                Request a quote
+                Request a quotation
               </Link>
             </div>
           </div>
@@ -240,16 +241,21 @@ export default async function HowItWorksPage() {
       <section className="border-t border-line bg-paper-deep py-16 lg:py-20">
         <div className="container-wide flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div>
-            <p className="eyebrow">Ready to begin?</p>
+            <p className="eyebrow">Contact Us</p>
             <h2 className="display-subtitle mt-5 max-w-2xl text-ink">
-              Send the brief.
+              Let&apos;s Build a Brand Presence
               <br />
-              We will take it from <span className="text-gold-deep">there.</span>
+              That <span className="text-gold-deep">Commands Attention.</span>
             </h2>
           </div>
-          <SiteButton href="/quote" variant="ink" size="lg">
-            Request a free quote
-          </SiteButton>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <SiteButton href="/quote" variant="ink" size="lg">
+              Request a Quotation
+            </SiteButton>
+            <SiteButton href="/contact" variant="outline" size="lg">
+              Talk to Our Team
+            </SiteButton>
+          </div>
         </div>
       </section>
     </>

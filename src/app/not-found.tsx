@@ -17,7 +17,7 @@ export default function NotFound() {
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <SiteButton href="/" variant="ink">Back to home</SiteButton>
-          <SiteButton href="/quote" variant="outline">Request a quote</SiteButton>
+          <SiteButton href="/quote" variant="outline">Request a Quotation</SiteButton>
         </div>
       </div>
     </section>

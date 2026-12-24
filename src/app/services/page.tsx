@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Our Services",
   description:
-    "Printing, corporate branding, customized merchandise, graphic design, promotional materials and event branding from JsCreatives in Nairobi, Kenya.",
+    "Integrated creative, printing and branding solutions from JS CREATIVES in Nairobi, Kenya: professional printing, corporate branding, customized merchandise, graphic design, promotional materials and event branding.",
   alternates: { canonical: "/services" },
 };
 
@@ -27,27 +27,28 @@ export default async function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our services"
+        eyebrow="Our Services"
         title={
           <>
-            Everything your brand needs,
+            Integrated Creative,
             <br />
-            under one <span className="text-gold-deep">roof.</span>
+            Printing &amp; Branding <span className="text-gold-deep">Solutions.</span>
           </>
         }
         description={
           <p>
-            Print, identity, merchandise and branded environments, planned and
-            produced as one coherent system. Start with a single item or brief us
-            on the full rollout.
+            From concept development and design to printing, customization and
+            final production, we provide a coordinated approach to brand
+            execution. Explore our six service areas below, or tell us what you
+            need and we will recommend the right route.
           </p>
         }
       >
         <SiteButton href="/quote" variant="ink">
-          Request a free quote
+          Request a Quotation
         </SiteButton>
         <SiteButton href="/products" variant="outline">
-          Browse products
+          Browse Products
         </SiteButton>
       </PageHero>
 
@@ -124,16 +125,21 @@ export default async function ServicesPage() {
       <section className="border-t border-line bg-paper-deep py-16 lg:py-20">
         <div className="container-wide flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div>
-            <p className="eyebrow">Not sure where to start?</p>
+            <p className="eyebrow">Contact Us</p>
             <h2 className="display-subtitle mt-5 max-w-2xl text-ink">
-              Tell us what you need.
+              Let&apos;s Build a Brand Presence
               <br />
-              We will map the <span className="text-gold-deep">route.</span>
+              That <span className="text-gold-deep">Commands Attention.</span>
             </h2>
           </div>
-          <SiteButton href="/contact" variant="ink" size="lg">
-            Talk to the studio
-          </SiteButton>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <SiteButton href="/quote" variant="ink" size="lg">
+              Request a Quotation
+            </SiteButton>
+            <SiteButton href="/contact" variant="outline" size="lg">
+              Talk to Our Team
+            </SiteButton>
+          </div>
         </div>
       </section>
     </>

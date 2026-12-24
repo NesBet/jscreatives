@@ -19,23 +19,23 @@ export function Footer() {
       <div className="container-wide relative z-10">
         <div className="grid gap-10 border-b border-paper/12 py-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:py-20">
           <div>
-            <p className="eyebrow text-gold-soft">Start something</p>
+            <p className="eyebrow text-gold-soft">Contact Us</p>
             <h2 className="mt-5 max-w-3xl font-display text-[clamp(2.2rem,4.4vw,4.2rem)] font-medium leading-[0.98] tracking-[-0.045em] text-paper">
-              Let&apos;s make your brand
-              <br />
-              impossible to ignore.
+              Let&apos;s Build a Brand Presence That{" "}
+              <span className="text-gold-soft">Commands Attention.</span>
             </h2>
           </div>
           <div className="flex flex-col items-start gap-5 lg:items-end">
             <p className="max-w-sm text-sm leading-relaxed text-paper/55 lg:text-right">
-              Tell us what you want to print, wear, hand out or put on a wall. We will
-              come back with a clear quote and a production plan.
+              Whether you are building a new brand, strengthening an existing
+              identity, preparing for a corporate event or looking for a reliable
+              printing partner, JS CREATIVES is ready to work with you.
             </p>
             <Link
               href="/quote"
               className="group inline-flex items-center gap-4 bg-gold px-6 py-4 text-[12px] font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:bg-paper"
             >
-              Request a free quote
+              Request a Quotation
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
           </div>
@@ -47,6 +47,9 @@ export function Footer() {
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-paper/55">
               {site.description}
             </p>
+            <p className="mt-4 max-w-xs text-[11px] font-semibold uppercase leading-relaxed tracking-[0.14em] text-gold-soft">
+              {site.brandSignature}
+            </p>
             <div className="mt-7 flex gap-2.5">
               {socialLinks.map((social) => {
                 const Icon = socialIconMap[social.label as keyof typeof socialIconMap];
@@ -56,7 +59,7 @@ export function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`JsCreatives on ${social.label}`}
+                    aria-label={`JS CREATIVES on ${social.label}`}
                     className="flex h-9 w-9 items-center justify-center border border-paper/15 text-paper/55 transition-colors hover:border-gold hover:text-gold-soft"
                   >
                     {Icon ? <Icon className="h-4 w-4" /> : social.label.charAt(0)}
@@ -149,7 +152,7 @@ export function Footer() {
             <span className="h-1 w-1 rounded-full bg-gold" />
             {site.tagline}
           </p>
-          <p>📍Ramogi Hse, Luthuli Avenue; Rm 319, Nairobi, Kenya</p>
+          <p>{site.location}</p>
         </div>
       </div>
     </footer>

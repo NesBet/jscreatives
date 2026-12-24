@@ -1,26 +1,40 @@
 export const brandLogo = {
   url: "/jscreatives.webp",
-  alt: "JsCreatives logo",
+  alt: "JS CREATIVES logo",
 } as const;
 
 export const site = {
-  name: "JsCreatives",
-  shortName: "JSCREATIVES",
+  name: "JS CREATIVES",
+  shortName: "JS CREATIVES",
   logo: brandLogo.url,
-  legalName: "JsCreatives",
-  tagline: "Where Brands Stand Out.",
-  positioning: "Your Trusted Partner in Printing & Branding.",
+  legalName: "JS CREATIVES",
+  tagline: "Creativity. Quality. Impact.",
+  brandSignature:
+    "Creative Solutions. Exceptional Printing. Distinctive Branding.",
+  positioning: "Creative design, printing and integrated branding solutions",
   description:
-    "JsCreatives is a printing, branding and creative solutions company in Nairobi, Kenya. We help individuals, businesses, organizations and institutions bring their ideas to life through quality printing and professional branding.",
+    "JS CREATIVES helps businesses, institutions and individuals communicate their identity with distinction through strategic design, quality production and professional branding.",
+  audience:
+    "SMEs, corporates, NGOs, institutions, entrepreneurs and individuals",
+  mission:
+    "To help individuals, businesses, organizations and institutions bring their ideas to life through quality printing, professional branding, customized merchandise and thoughtful creative solutions, delivered with consistency and care.",
+  vision:
+    "To be the trusted partner brands turn to when they want to stand out, show up professionally and be remembered, across Kenya and beyond.",
+  promise:
+    "To make professional branding accessible through thoughtful creativity, reliable production and uncompromising attention to quality.",
   url: process.env.NEXT_PUBLIC_APP_URL || "https://jscreatives.com",
   phone: "+254792232027",
   phoneDisplay: "+254 792 232 027",
   whatsapp: "254792232027",
   whatsappMessage:
-    "Hello JsCreatives Team, I would like to inquire about your printing and branding services.",
+    "Hello JS CREATIVES team, I would like to request a quotation for your design, printing and branding services.",
   email: "salesjscreatives@gmail.com",
-  location: "Ramogi Hse(Rm 319), Nairobi, Kenya",
-  locationNote: "Serving clients across Kenya and East Africa.",
+  streetAddress: "Ramogi House, Luthuli Avenue, 3rd Floor, Room 319",
+  shortLocation: "Ramogi House, Luthuli Ave, Nairobi",
+  city: "Nairobi",
+  country: "Kenya",
+  location: "Ramogi House, Luthuli Avenue, 3rd Floor, Room 319, Nairobi, Kenya",
+  locationNote: "Serving brands across Kenya and East Africa.",
   hours: [
     { days: "Monday to Friday", time: "8:00 AM to 6:00 PM" },
     { days: "Saturday", time: "9:00 AM to 4:00 PM" },
@@ -51,7 +65,7 @@ export const socialLinks = [
   {
     label: "Facebook",
     href: "https://www.facebook.com/Nyambstyles/",
-    handle: "JsCreatives",
+    handle: "JS CREATIVES",
   },
   {
     label: "TikTok",
@@ -67,40 +81,46 @@ export const socialLinks = [
 
 export const whyChoose = [
   {
-    title: "Quality Assurance",
+    title: "Quality Without Compromise",
     description:
-      "We prioritise quality in every design, print and branding project, from the first proof to the final finish.",
+      "We prioritize excellent materials, professional finishing and attention to detail to ensure every deliverable reflects positively on your brand.",
     icon: "shield",
   },
   {
-    title: "Creative Excellence",
+    title: "Comprehensive Creative Solutions",
     description:
-      "We bring ideas to life through considered creative design and professional finishing that stands out.",
+      "From concept development and design to printing, customization and final production, we provide a coordinated approach to brand execution.",
+    icon: "layers",
+  },
+  {
+    title: "Professional Expertise",
+    description:
+      "We combine creative thinking, production knowledge and practical brand solutions to meet the diverse needs of our clients.",
     icon: "sparkles",
   },
   {
-    title: "Affordable Solutions",
+    title: "Customized to Your Requirements",
     description:
-      "Competitive pricing without compromising on quality, whether you need one item or a full corporate rollout.",
+      "Every organization has unique branding objectives. We tailor our solutions to your specifications, quantities, preferences and intended application.",
+    icon: "customize",
+  },
+  {
+    title: "Value-Driven Pricing",
+    description:
+      "We offer competitive and flexible solutions that balance quality, functionality and affordability.",
     icon: "value",
   },
   {
-    title: "Convenience",
+    title: "Dependable Service & Delivery",
     description:
-      "From your first enquiry to final delivery, we keep the process simple and handle the details for you.",
-    icon: "convenience",
-  },
-  {
-    title: "Customer Satisfaction",
-    description:
-      "Your satisfaction is our priority. We listen, advise and refine until the result feels right for your brand.",
-    icon: "satisfaction",
-  },
-  {
-    title: "Reliable Delivery",
-    description:
-      "We value your time and work within agreed timelines so your launch, event or rollout stays on schedule.",
+      "We value professional communication, efficient project coordination and agreed delivery timelines.",
     icon: "delivery",
+  },
+  {
+    title: "Attention to Detail",
+    description:
+      "We understand that consistency matters. Every colour, placement, finish and design element contributes to how your brand is perceived.",
+    icon: "detail",
   },
 ] as const;
 
@@ -108,150 +128,111 @@ export const coreValues = [
   {
     title: "Creativity",
     description:
-      "We look for the idea that makes your brand memorable, then give it a form people can see and touch.",
-  },
-  {
-    title: "Integrity",
-    description:
-      "We give honest advice, clear quotations and realistic timelines from the first conversation.",
+      "We approach every brief with fresh thinking, shaping ideas into clear, purposeful visual solutions.",
   },
   {
     title: "Quality",
     description:
-      "We check materials, colour and finishing at every stage because the details carry your reputation.",
+      "We pay close attention to materials, finishing and consistency so every piece reflects a professional standard.",
+  },
+  {
+    title: "Impact",
+    description:
+      "We design with the audience and intended outcome in mind so every brand touchpoint communicates with purpose.",
+  },
+  {
+    title: "Integrity",
+    description:
+      "We are transparent in our recommendations, quotations, timelines and project communication.",
   },
   {
     title: "Professionalism",
     description:
-      "Every project is handled with care, clear communication and respect for your brand standards.",
+      "We manage every project with care, accountability and respect for your brand standards.",
   },
   {
     title: "Reliability",
     description:
-      "We do what we say we will do, and we keep you informed until your order is delivered.",
-  },
-  {
-    title: "Customer Satisfaction",
-    description:
-      "We measure success by how confident you feel recommending us to the next client.",
+      "We follow through on agreed deliverables and keep you informed from concept through delivery.",
   },
 ] as const;
 
 export const homeProcess = [
   {
     step: "01",
-    title: "Make an Enquiry",
+    title: "Consultation & Briefing",
     description:
-      "Tell us what you want printed or branded, the quantity you need and when you need it.",
+      "Share your requirements, project objectives, preferred specifications and quantities. Our team helps establish the best approach for your project.",
   },
   {
     step: "02",
-    title: "Get a Quote",
+    title: "Quotation & Project Planning",
     description:
-      "We assess your requirements and send a clear quotation with the right production options.",
+      "We assess your needs and provide a detailed quotation outlining the proposed solution, production requirements and estimated turnaround time.",
   },
   {
     step: "03",
-    title: "Approve Your Design",
+    title: "Creative Development & Approval",
     description:
-      "We prepare your artwork or product mockup so you can approve every detail before production.",
+      "Where required, our design team prepares artwork, layouts or product mockups for your review and approval before production begins.",
   },
   {
     step: "04",
-    title: "Production & Delivery",
+    title: "Production & Quality Control",
     description:
-      "We bring the approved design to life, check the quality and arrange collection or delivery.",
+      "Your project proceeds to production, with attention given to specifications, finishing, consistency and overall quality.",
+  },
+  {
+    step: "05",
+    title: "Collection & Delivery",
+    description:
+      "Upon completion, your order is prepared for collection or delivery, ensuring a smooth experience from enquiry to final handover.",
   },
 ] as const;
 
 export const detailedProcess = [
   {
     step: "01",
-    title: "Contact Us",
+    title: "Consultation & Briefing",
     description:
-      "Send your requirements through WhatsApp, email or the website enquiry form. Share your quantity, preferred colours, artwork and deadline.",
-    note: "What to share: product, quantity, colours, artwork, delivery date.",
+      "Share your requirements, project objectives, preferred specifications and quantities. Our team will help establish the best approach for your project.",
+    note: "Share your project objectives, specifications, quantities and deadline.",
   },
   {
     step: "02",
-    title: "Receive a Quotation",
+    title: "Quotation & Project Planning",
     description:
-      "We assess your needs, recommend the right material and production method, then share an itemised quotation.",
-    note: "Most quotations are prepared within one business day.",
+      "We assess your needs and provide a detailed quotation outlining the proposed solution, production requirements and estimated turnaround time.",
+    note: "Your quotation confirms scope, production requirements and estimated turnaround.",
   },
   {
     step: "03",
-    title: "Design & Approval",
+    title: "Creative Development & Approval",
     description:
-      "We prepare your artwork or product mockup for approval before production. Nothing goes to print until you confirm.",
-    note: "You review placement, colour and sizing before we proceed.",
+      "Where required, our design team prepares artwork, layouts or product mockups for your review and approval before production begins.",
+    note: "Production begins only after you approve the artwork or mockup.",
   },
   {
     step: "04",
-    title: "Production",
+    title: "Production & Quality Control",
     description:
-      "Once approved and confirmed, we proceed with production using the agreed materials, print method and finishing.",
-    note: "We keep you updated at key production stages.",
+      "Your project proceeds to production, with attention given to specifications, finishing, consistency and overall quality.",
+    note: "Specifications, finishing and consistency are checked against the approved sample.",
   },
   {
     step: "05",
-    title: "Quality Check & Delivery",
+    title: "Collection & Delivery",
     description:
-      "Your order undergoes a quality check before collection or delivery, so you receive exactly what was approved.",
-    note: "Collection and delivery options are confirmed with your quotation.",
-  },
-] as const;
-
-export const testimonials = [
-  {
-    quote:
-      "JsCreatives handled our entire staff uniform rollout, from embroidery to delivery. The finish is excellent and the team kept us updated throughout.",
-    name: "Grace M.",
-    role: "HR Manager",
-    company: "Manufacturing company, Nairobi",
-  },
-  {
-    quote:
-      "Our launch merchandise was the talk of the event. The team took a rough idea and turned it into a collection that felt genuinely premium.",
-    name: "Brian O.",
-    role: "Founder",
-    company: "Technology startup, Nairobi",
-  },
-  {
-    quote:
-      "The business cards and letterheads gave our office a professional feel overnight. The attention to detail was worth it.",
-    name: "Aisha K.",
-    role: "Director",
-    company: "Consulting firm, Westlands",
-  },
-  {
-    quote:
-      "They branded our conference from the backdrop to the lanyards. Everything matched, arrived on time and looked sharp.",
-    name: "Peter N.",
-    role: "Events Lead",
-    company: "Professional association, Kenya",
-  },
-  {
-    quote:
-      "The non-woven bags and notebooks were exactly what we needed for our awareness campaign. Affordable, well finished and delivered on schedule.",
-    name: "Mercy W.",
-    role: "Programme Officer",
-    company: "Community organisation, Nairobi",
-  },
-  {
-    quote:
-      "What stood out was the communication. We always knew where our order was and approved the mockup before production.",
-    name: "Daniel K.",
-    role: "Operations Manager",
-    company: "Hospitality group, Nairobi",
+      "Upon completion, your order is prepared for collection or delivery, ensuring a smooth experience from enquiry to final handover.",
+    note: "Collection or delivery is confirmed for your event or project date.",
   },
 ] as const;
 
 export const stats = [
-  { value: "7", label: "Product categories" },
-  { value: "6", label: "Core services" },
-  { value: "1", label: "Studio, end to end" },
-  { value: "100%", label: "Artwork checked" },
+  { value: "6", label: "Service categories" },
+  { value: "6", label: "Product categories" },
+  { value: "5", label: "Process stages" },
+  { value: "1", label: "Nairobi studio" },
 ] as const;
 
 export const socialGallery = [

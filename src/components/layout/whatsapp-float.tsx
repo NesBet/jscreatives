@@ -6,7 +6,7 @@ export function WhatsAppFloat() {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with JsCreatives on WhatsApp"
+      aria-label="Chat with JS CREATIVES on WhatsApp"
       className="group fixed bottom-5 right-5 z-40 inline-flex items-center gap-3 bg-ink py-3 pl-3 pr-4 text-paper shadow-[0_14px_34px_-16px_rgba(23,22,20,0.7)] transition-colors hover:bg-gold hover:text-ink sm:bottom-7 sm:right-7"
     >
       <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366] text-white">

@@ -7,6 +7,7 @@ import { SiteButton } from "@/components/ui/site-button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { getService, services } from "@/content/services";
+import { site } from "@/content/site";
 import { getSiteImageMap, resolveSiteImage } from "@/lib/site-images";
 
 export const dynamic = "force-dynamic";
@@ -72,12 +73,13 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     description: service.seoDescription,
     provider: {
       "@type": "LocalBusiness",
-      name: "JsCreatives",
-      telephone: "+254780237794",
-      email: "hello@jscreatives.com",
+      name: site.name,
+      telephone: site.phone,
+      email: site.email,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Nairobi",
+        streetAddress: site.streetAddress,
+        addressLocality: site.city,
         addressCountry: "KE",
       },
     },
@@ -112,10 +114,10 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <SiteButton href="/quote" variant="ink">
-                Request a quote
+                Request a Quotation
               </SiteButton>
               <SiteButton href="/contact" variant="outline">
-                Ask a question
+                Talk to Our Team
               </SiteButton>
             </div>
           </div>

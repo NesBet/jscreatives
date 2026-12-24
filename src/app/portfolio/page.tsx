@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Our Portfolio",
   description:
-    "See selected printing, branding, apparel, packaging, signage and event branding projects produced by JsCreatives in Nairobi, Kenya.",
+    "See selected corporate branding, apparel, merchandise, promotional printing, event branding, signage, customized gifts and packaging projects produced by JS CREATIVES in Nairobi, Kenya.",
   alternates: { canonical: "/portfolio" },
 };
 
@@ -28,28 +28,28 @@ export default async function PortfolioPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our portfolio"
+        eyebrow="Our Portfolio"
         title={
           <>
-            Work that speaks
+            Our Work. Our Craft.
             <br />
-            before you <span className="text-gold-deep">do.</span>
+            Your <span className="text-gold-deep">Inspiration.</span>
           </>
         }
         description={
           <p>
-            Branding, print, packaging, merchandise and event work produced for
-            businesses, startups and institutions. A selection of recent projects
-            from the studio.
+            Explore a selection of our creative, printing and branding projects.
+            Each project represents our commitment to quality execution, thoughtful
+            design and solutions that bring brands to life.
           </p>
         }
         media={hero}
       >
         <SiteButton href="/quote" variant="ink">
-          Start a project
+          Request a Quotation
         </SiteButton>
         <SiteButton href="/services" variant="outline">
-          Explore services
+          Explore Our Services
         </SiteButton>
       </PageHero>
 
@@ -60,16 +60,21 @@ export default async function PortfolioPage() {
       <section className="border-t border-line bg-paper-deep py-16 lg:py-20">
         <div className="container-wide flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div>
-            <p className="eyebrow">Your project next</p>
+            <p className="eyebrow">Contact Us</p>
             <h2 className="display-subtitle mt-5 max-w-2xl text-ink">
-              Have a brief, a rough idea
+              Let&apos;s Build a Brand Presence
               <br />
-              or just a <span className="text-gold-deep">reference?</span>
+              That <span className="text-gold-deep">Commands Attention.</span>
             </h2>
           </div>
-          <SiteButton href="/contact" variant="ink" size="lg">
-            Talk to us
-          </SiteButton>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <SiteButton href="/quote" variant="ink" size="lg">
+              Request a Quotation
+            </SiteButton>
+            <SiteButton href="/contact" variant="outline" size="lg">
+              Talk to Our Team
+            </SiteButton>
+          </div>
         </div>
       </section>
     </>

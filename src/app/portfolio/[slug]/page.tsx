@@ -250,7 +250,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             </h2>
           </div>
           <SiteButton href="/quote" variant="ink" size="lg">
-            Start a project
+            Request a Quotation
           </SiteButton>
         </div>
       </section>

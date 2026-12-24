@@ -19,7 +19,7 @@ export function Logo({ invert = false, className, source = "site" }: LogoProps) 
   return (
     <Link
       href="/"
-      aria-label="JsCreatives home"
+      aria-label="JS CREATIVES home"
       className={cn(
         "group inline-flex items-center gap-2.5 outline-none transition-opacity hover:opacity-80",
         className
@@ -44,15 +44,15 @@ export function Logo({ invert = false, className, source = "site" }: LogoProps) 
             invert ? "text-paper" : "text-ink"
           )}
         >
-          JSCREATIVES
+          JS CREATIVES
         </span>
         <span
           className={cn(
-            "mt-[5px] block text-[8px] font-medium uppercase leading-none tracking-[0.27em]",
+            "mt-[5px] block text-[8px] font-medium uppercase leading-none tracking-[0.22em]",
             invert ? "text-paper/50" : "text-stone"
           )}
         >
-        Design•Print•Brand
+          Creativity. Quality. Impact.
         </span>
       </span>
     </Link>

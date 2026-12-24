@@ -3,9 +3,9 @@ import { DoubleBezelCard } from "@/components/ui/DoubleBezelCard";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
 export const metadata = {
-  title: "Returns & Exchanges - JSCREATIVES",
+  title: "Returns & Exchanges - JS CREATIVES",
   description:
-    "Our return and exchange policy for JSCREATIVES merchandise and print orders across Kenya.",
+    "Our return and exchange policy for JS CREATIVES merchandise and print orders across Kenya.",
 };
 
 const policy = [

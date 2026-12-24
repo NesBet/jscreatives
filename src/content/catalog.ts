@@ -226,7 +226,7 @@ export const CATALOG: CatalogProduct[] = [
     slug: "non-woven-tote-bag",
     description:
       "A reusable non-woven carryall with reinforced handles and a wide print area. A practical brand touchpoint for retail, events and welcome packs.",
-    category: "BAGS_ACCESSORIES",
+    category: "PROMOTIONAL_MERCHANDISE",
     printMethod: "SCREEN_PRINT",
     material: "80gsm non-woven polypropylene",
     turnaround: "5 to 7 business days",
@@ -262,7 +262,7 @@ export const CATALOG: CatalogProduct[] = [
     slug: "everyday-laptop-backpack",
     description:
       "A clean commuter backpack with a padded laptop sleeve, water-resistant shell and subtle embroidered branding. Designed for teams that move between office, site and studio.",
-    category: "BAGS_ACCESSORIES",
+    category: "PROMOTIONAL_MERCHANDISE",
     printMethod: "EMBROIDERY",
     material: "Recycled polyester, 600D",
     turnaround: "10 to 14 business days",
@@ -298,7 +298,7 @@ export const CATALOG: CatalogProduct[] = [
     slug: "vinyl-sticker-pack",
     description:
       "Weather-resistant die-cut vinyl stickers with a matte or gloss laminate. Perfect for packaging seals, laptops, bottles and campaign giveaways.",
-    category: "MARKETING_MATERIALS",
+    category: "BAGS_ACCESSORIES",
     printMethod: "VINYL",
     material: "PVC vinyl with laminate",
     turnaround: "3 to 5 business days",
@@ -317,7 +317,7 @@ export const CATALOG: CatalogProduct[] = [
     slug: "event-backdrop-and-display",
     description:
       "A large-format branded backdrop with a clean frame and a wrinkle-resistant print, designed for launches, conferences and exhibition stands.",
-    category: "EVENT_BRANDING",
+    category: "MARKETING_MATERIALS",
     printMethod: "DIGITAL",
     material: "Tension fabric or PVC banner",
     turnaround: "5 to 7 business days",
@@ -337,7 +337,7 @@ export const CATALOG: CatalogProduct[] = [
     slug: "conference-branding-suite",
     description:
       "A complete conference package covering backdrop, delegate stationery, lanyards, signage and take-home gifts, produced to one visual system.",
-    category: "EVENT_BRANDING",
+    category: "MARKETING_MATERIALS",
     printMethod: "DIGITAL",
     material: "Mixed production, quoted per event",
     turnaround: "Quoted to your event date",

@@ -3,15 +3,15 @@ import { DoubleBezelCard } from "@/components/ui/DoubleBezelCard";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
 export const metadata = {
-  title: "Shipping Info - JSCREATIVES",
+  title: "Shipping Info - JS CREATIVES",
   description:
-    "Delivery times, costs and tracking for JSCREATIVES merchandise and print orders across Kenya.",
+    "Delivery times, costs and tracking for JS CREATIVES merchandise and print orders across Kenya.",
 };
 
 const steps = [
   {
     title: "Place Your Order",
-    description: "Order stocked merchandise online, or approve a project quote for custom production.",
+    description: "Order stocked merchandise online, or approve a project quotation for custom production.",
   },
   {
     title: "We Produce & Check",

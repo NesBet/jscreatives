@@ -25,7 +25,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.shortName} | Printing, Branding & Custom Merchandise in Kenya`,
+    default: `${site.shortName} | Creative Design, Printing & Branding in Kenya`,
     template: `%s | ${site.shortName}`,
   },
   description: site.description,
@@ -33,6 +33,7 @@ export const metadata: Metadata = {
   keywords: [
     "printing company in Kenya",
     "branding company in Nairobi",
+    "creative design company Kenya",
     "custom merchandise Kenya",
     "corporate branding Kenya",
     "customized t-shirts Nairobi",
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     "printing services Nairobi",
     "event branding Kenya",
     "corporate gifts Kenya",
-    "JsCreatives",
+    "JS CREATIVES",
   ],
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
         url: "/og-jscreatives.jpg",
         width: 1200,
         height: 630,
-        alt: "JsCreatives printing and branding work in Nairobi",
+        alt: "JS CREATIVES printing and branding work in Nairobi",
       },
     ],
   },
@@ -103,19 +104,24 @@ const organizationSchema = {
   image: `${site.url}/og-jscreatives.jpg`,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Nairobi",
+    streetAddress: site.streetAddress,
+    addressLocality: site.city,
     addressCountry: "KE",
   },
   areaServed: ["Kenya", "East Africa"],
   priceRange: "KES",
-  sameAs: ["https://instagram.com/jscreatives__/", "https://www.facebook.com/jscreatives"],
+  sameAs: [
+    "https://instagram.com/jscreatives__/",
+    "https://www.facebook.com/Nyambstyles/",
+    "https://www.tiktok.com/@jscreatives",
+  ],
   makesOffer: [
-    "Printing Services",
-    "Corporate Branding",
+    "Professional Printing Solutions",
+    "Corporate & Institutional Branding",
     "Customized Merchandise",
-    "Graphic Design",
-    "Promotional and Marketing Materials",
-    "Event Branding",
+    "Creative & Graphic Design",
+    "Promotional & Marketing Solutions",
+    "Event & Exhibition Branding",
   ],
 };
 

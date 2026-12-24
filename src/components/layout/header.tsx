@@ -55,9 +55,9 @@ export function Header() {
             <div className="flex items-center gap-5">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-3 w-3 text-gold-soft" strokeWidth={1.6} />
-                {site.location}
+                {site.shortLocation}
               </span>
-              <span className="hidden items-center gap-1.5 sm:inline-flex">
+              <span className="hidden items-center gap-1.5 lg:inline-flex">
                 <span className="h-1 w-1 rounded-full bg-gold-soft/70" />
                 Mon–Fri, 8am–6pm
               </span>
@@ -65,7 +65,7 @@ export function Header() {
             <div className="flex items-center gap-5">
               <a
                 href={`mailto:${site.email}`}
-                className="hidden items-center gap-1.5 transition-colors hover:text-paper sm:inline-flex"
+                className="hidden items-center gap-1.5 transition-colors hover:text-paper lg:inline-flex"
               >
                 <Mail className="h-3 w-3 text-gold-soft" strokeWidth={1.6} />
                 {site.email}
@@ -91,7 +91,7 @@ export function Header() {
         <div className="container-wide flex h-[74px] items-center justify-between gap-6">
           <Logo />
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex xl:gap-8">
+          <nav aria-label="Main navigation" className="hidden items-center gap-6 xl:flex xl:gap-8">
             {navLinks.map((link) => {
               const active =
                 link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
@@ -122,7 +122,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               className="hidden h-10 w-10 items-center justify-center border border-line text-stone transition-colors hover:border-ink hover:text-ink sm:flex"
-              aria-label="Chat with JsCreatives on WhatsApp"
+              aria-label="Chat with JS CREATIVES on WhatsApp"
             >
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
                 <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.61.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.35 5.1 4.56.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35Z" />
@@ -133,7 +133,7 @@ export function Header() {
               href="/quote"
               className="group inline-flex h-10 items-center gap-2.5 bg-ink px-4 text-[11px] font-semibold uppercase tracking-[0.13em] text-paper transition-colors hover:bg-gold hover:text-ink sm:px-5"
             >
-              Get a quote
+              Request a Quotation
               <ArrowUpRight
                 className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 strokeWidth={1.7}
@@ -142,7 +142,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="inline-flex h-10 w-10 items-center justify-center border border-line text-ink transition-colors hover:border-ink lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center border border-line text-ink transition-colors hover:border-ink xl:hidden"
               aria-label="Open menu"
               aria-expanded={open}
               aria-controls="mobile-navigation"
@@ -156,7 +156,7 @@ export function Header() {
       <div
         id="mobile-navigation"
         className={cn(
-          "fixed inset-0 z-[70] bg-paper transition-all duration-500 lg:hidden",
+          "fixed inset-0 z-[70] bg-paper transition-all duration-500 xl:hidden",
           open ? "visible opacity-100" : "invisible opacity-0"
         )}
         aria-hidden={!open}
@@ -212,7 +212,7 @@ export function Header() {
             onClick={() => setOpen(false)}
             className="mt-8 flex h-14 items-center justify-center gap-3 bg-ink text-[12px] font-semibold uppercase tracking-[0.16em] text-paper"
           >
-            Request a free quote
+            Request a Quotation
             <ArrowUpRight className="h-4 w-4" />
           </Link>
 

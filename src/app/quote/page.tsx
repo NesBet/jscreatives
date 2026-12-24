@@ -7,9 +7,9 @@ import { Reveal } from "@/components/ui/reveal";
 import { site, whatsappUrl } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Get a Quote",
+  title: "Request a Quotation",
   description:
-    "Request a free printing, branding or customized merchandise quote from JsCreatives in Nairobi. Share your product, quantity, artwork and deadline.",
+    "Request a printing, branding, graphic design or customized merchandise quotation from JS CREATIVES in Nairobi. Share your product, quantity, artwork and deadline.",
   alternates: { canonical: "/quote" },
 };
 
@@ -37,29 +37,29 @@ export default async function QuotePage({ searchParams }: QuotePageProps) {
   return (
     <>
       <PageHero
-        eyebrow="Get a quote"
+        eyebrow="Request a Quotation"
         title={
           <>
             Tell us what you need.
             <br />
-            We will price it <span className="text-gold-deep">properly.</span>
+            We will prepare your <span className="text-gold-deep">quotation.</span>
           </>
         }
         description={
           <p>
             Share the item, quantity, artwork and deadline. We will review the
-            brief, recommend the right production route and send a clear quotation,
-            usually within one business day.
+            brief, recommend the right production route and prepare a detailed
+            quotation for your project.
           </p>
         }
       >
         <div className="inline-flex items-center gap-2.5 border border-line bg-paper-light px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone">
           <ShieldCheck className="h-3.5 w-3.5 text-gold-deep" strokeWidth={1.7} />
-          No obligation. No pressure.
+          Clear Production Plan
         </div>
         <div className="inline-flex items-center gap-2.5 border border-line bg-paper-light px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone">
           <Timer className="h-3.5 w-3.5 text-gold-deep" strokeWidth={1.7} />
-          Reply within one business day
+          Detailed Quotation
         </div>
       </PageHero>
 
@@ -69,7 +69,7 @@ export default async function QuotePage({ searchParams }: QuotePageProps) {
             <div className="lg:sticky lg:top-28">
               <p className="eyebrow">What happens next</p>
               <h2 className="display-subtitle mt-5 text-ink">
-                A clear quote.
+                A clear quotation.
                 <br />
                 No <span className="text-gold-deep">surprises.</span>
               </h2>
@@ -85,7 +85,7 @@ export default async function QuotePage({ searchParams }: QuotePageProps) {
                     description: "Material, print method and finishing options are matched to how the piece will be used.",
                   },
                   {
-                    title: "We send an itemised quote",
+                    title: "We prepare a detailed quotation",
                     description: "You receive clear pricing, production timelines and next steps.",
                   },
                 ].map((item, index) => (
@@ -137,7 +137,7 @@ export default async function QuotePage({ searchParams }: QuotePageProps) {
                 href="/how-it-works"
                 className="link-line mt-6 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink"
               >
-                See the full process
+                See the Full Process
                 <ArrowUpRight className="h-3.5 w-3.5 text-gold" />
               </Link>
             </div>

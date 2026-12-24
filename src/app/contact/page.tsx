@@ -10,7 +10,7 @@ import { socialIconMap } from "@/components/site/social-icons";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact JsCreatives in Nairobi for printing, branding, customized merchandise, promotional products and event branding. Call, WhatsApp or send an enquiry.",
+    "Contact JS CREATIVES in Nairobi for creative design, printing, corporate branding, customized merchandise and event branding. Call, WhatsApp or send an enquiry.",
   alternates: { canonical: "/contact" },
 };
 
@@ -18,19 +18,26 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact us"
+        eyebrow="Contact Us"
         title={
           <>
-            Tell us what you are
+            Let&apos;s Create
             <br />
-            <span className="text-gold-deep">making.</span>
+            Something <span className="text-gold-deep">Remarkable.</span>
           </>
         }
         description={
-          <p>
-            A product list, a deadline, a rough idea or a file you need printed.
-            Send it through and we will come back with a clear next step.
-          </p>
+          <>
+            <p>
+              Whether you are building a new brand, strengthening an existing
+              identity, preparing for a corporate event or looking for a reliable
+              printing partner, JS CREATIVES is ready to work with you.
+            </p>
+            <p className="mt-4">
+              Tell us about your project, and let us help you translate your ideas
+              into professionally executed creative solutions.
+            </p>
+          </>
         }
       >
         <a
@@ -46,14 +53,14 @@ export default function ContactPage() {
           href={`tel:${site.phone}`}
           className="inline-flex items-center justify-center gap-3 border border-ink/25 px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
         >
-          Call the studio
+          Talk to Our Team
         </a>
       </PageHero>
 
       <section className="py-16 lg:py-24">
         <div className="container-wide grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">
-            <p className="eyebrow">Studio details</p>
+            <p className="eyebrow">Contact Details</p>
             <h2 className="display-subtitle mt-5 text-ink">
               Reach us the way
               <br />
@@ -152,7 +159,7 @@ export default function ContactPage() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`JsCreatives on ${social.label}`}
+                      aria-label={`JS CREATIVES on ${social.label}`}
                       className="flex h-10 w-10 items-center justify-center border border-line text-stone transition-colors hover:border-ink hover:text-ink"
                     >
                       {Icon ? <Icon className="h-4 w-4" /> : social.label.charAt(0)}
@@ -166,9 +173,9 @@ export default function ContactPage() {
           <Reveal className="lg:col-span-8" delay={100}>
             <div className="flex items-end justify-between gap-6">
               <div>
-                <p className="eyebrow">Send a message</p>
+                <p className="eyebrow">Send a Message</p>
                 <h2 className="mt-4 font-display text-[clamp(1.6rem,2.6vw,2.3rem)] font-medium tracking-[-0.035em] text-ink">
-                  We usually reply within one business day.
+                  Tell us about your project.
                 </h2>
               </div>
             </div>
@@ -183,11 +190,11 @@ export default function ContactPage() {
         <div className="pointer-events-none absolute inset-0 grain-layer opacity-[0.05]" aria-hidden="true" />
         <div className="container-wide relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div>
-            <p className="eyebrow text-gold-soft">Faster response</p>
+            <p className="eyebrow text-gold-soft">Talk to Our Team</p>
             <h2 className="display-subtitle mt-5 max-w-2xl text-paper">
-              Send a photo, a file or a voice note.
+              Have a file, a question or a brief?
               <br />
-              We will tell you what is <span className="text-gold-soft">possible.</span>
+              We are ready to <span className="text-gold-soft">help.</span>
             </h2>
           </div>
           <a

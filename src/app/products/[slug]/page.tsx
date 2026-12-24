@@ -10,6 +10,7 @@ import {
 import { ProductCard } from "@/components/site/product-card";
 import { Reveal } from "@/components/ui/reveal";
 import { CATALOG, getCatalogProduct } from "@/content/catalog";
+import { site } from "@/content/site";
 import { categoryLabel, printMethodLabel } from "@/constants";
 import { prisma } from "@/lib/prisma";
 import {
@@ -147,13 +148,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     image: product.image,
     category: categoryLabel(product.category),
     material: product.material,
-    brand: { "@type": "Brand", name: "JsCreatives" },
+    brand: { "@type": "Brand", name: site.name },
     manufacturer: {
       "@type": "Organization",
-      name: "JsCreatives",
+      name: site.name,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Nairobi",
+        streetAddress: site.streetAddress,
+        addressLocality: site.city,
         addressCountry: "KE",
       },
     },

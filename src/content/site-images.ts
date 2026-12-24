@@ -18,7 +18,7 @@ export const siteImageDefinitions: SiteImageDefinition[] = [
     label: "Site logo",
     group: "Brand",
     defaultUrl: site.logo,
-    defaultAlt: "JsCreatives logo",
+    defaultAlt: "JS CREATIVES logo",
     imageOnly: true,
   },
   {
@@ -27,7 +27,7 @@ export const siteImageDefinitions: SiteImageDefinition[] = [
     group: "Homepage",
     defaultUrl: "/images/brand/hero-work-collage.jpg",
     defaultAlt:
-      "A collection of branded merchandise, print and packaging produced by JsCreatives",
+      "A collection of branded merchandise, print and packaging produced by JS CREATIVES",
   },
   {
     key: "home:studio-image",
@@ -62,7 +62,7 @@ export const siteImageDefinitions: SiteImageDefinition[] = [
     label: "Products page hero",
     group: "Products",
     defaultUrl: "/images/brand/merch-box.jpg",
-    defaultAlt: "A branded corporate gift box produced by JsCreatives",
+    defaultAlt: "A branded corporate gift box produced by JS CREATIVES",
   },
   ...CATALOG.map((product) => ({
     key: `product:${product.slug}:image`,
@@ -118,7 +118,7 @@ export const siteImageDefinitions: SiteImageDefinition[] = [
     label: "How It Works FAQ image",
     group: "How It Works",
     defaultUrl: "/images/brand/merch-cards.jpg",
-    defaultAlt: "Premium business cards produced by JsCreatives",
+    defaultAlt: "Premium business cards produced by JS CREATIVES",
   },
   ...socialGallery.map((item, index) => ({
     key: `gallery:${index + 1}:image`,

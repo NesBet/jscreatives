@@ -41,7 +41,7 @@ export function ProductQuotePanel({
 
   const quoteHref = `/quote?${params.toString()}`;
   const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-    `Hello JsCreatives, I would like a quote for ${productName}. Quantity: ${quantity}. Colour: ${
+    `Hello JS CREATIVES, I would like to request a quotation for ${productName}. Quantity: ${quantity}. Colour: ${
       color || "to confirm"
     }. Option: ${option || "to confirm"}.`
   )}`;
@@ -55,7 +55,7 @@ export function ProductQuotePanel({
         <p className="mt-2 font-display text-[28px] font-medium tracking-[-0.04em] text-ink">
           {hasPrice
             ? `From KES ${new Intl.NumberFormat("en-KE").format(unitPrice)}`
-            : "Quoted to your specification"}
+            : "Priced to your specification"}
         </p>
         <p className="mt-1 text-[11px] text-stone">
           Final price depends on quantity, artwork and finishing.
@@ -160,7 +160,7 @@ export function ProductQuotePanel({
           href={quoteHref}
           className="group inline-flex items-center justify-center gap-3 bg-ink px-6 py-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-paper transition-colors hover:bg-gold hover:text-ink"
         >
-          Add to quote request
+          Request a Quotation
           <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
         <a

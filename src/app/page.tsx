@@ -5,10 +5,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   CircleDollarSign,
-  Clock,
-  Heart,
-  Quote,
+  Eye,
+  Layers,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
   Truck,
 } from "lucide-react";
@@ -27,10 +27,12 @@ import {
 import { getSiteImageMap, resolveSiteImage } from "@/lib/site-images";
 import { getPublishedCaseStudies } from "@/lib/case-studies";
 import { services } from "@/content/services";
+import { CATEGORY_LABELS, PRODUCT_CATEGORIES } from "@/constants";
 import {
+  coreValues,
   homeProcess,
+  site,
   stats,
-  testimonials,
   whyChoose,
   socialGallery,
 } from "@/content/site";
@@ -39,20 +41,21 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "JsCreatives | Printing, Branding & Custom Merchandise in Kenya",
+    absolute: "JS CREATIVES | Creative Design, Printing & Branding in Kenya",
   },
   description:
-    "JsCreatives is a Nairobi printing and branding studio. We design and produce branded apparel, corporate gifts, stationery, packaging, signage and event branding for businesses across Kenya.",
+    "JS CREATIVES is a Nairobi creative design, printing and branding company delivering professional printing, corporate branding, customized merchandise and event solutions.",
   alternates: { canonical: "/" },
 };
 
 const whyIcons = {
   shield: ShieldCheck,
+  layers: Layers,
   sparkles: Sparkles,
+  customize: SlidersHorizontal,
   value: CircleDollarSign,
-  convenience: Clock,
-  satisfaction: Heart,
   delivery: Truck,
+  detail: Eye,
 } as const;
 
 const featuredSlugs = [
@@ -157,28 +160,25 @@ export default async function HomePage() {
               />
             </div>
             <h1 className="display-hero relative z-10 text-ink">
-              <span className="block">Your brand,</span>
+              <span className="block">We Transform Ideas</span>
               <span className="block text-transparent [-webkit-text-stroke:1.5px_var(--color-brand-red)]">
-                Our creativity.
+                Into Powerful
               </span>
-              <span className="block">One impactful</span>
-              <span className="block text-gold-deep">Experience.</span>
+              <span className="block text-gold-deep">Brand Experiences.</span>
             </h1>
           </div>
 
           <div className="mt-10 grid gap-10 border-t border-line pt-8 lg:mt-14 lg:grid-cols-12 lg:gap-12 lg:pt-10">
             <div className="lg:col-span-4">
               <p className="max-w-md text-[15px] leading-[1.8] text-stone">
-                We are a Nairobi studio for printing, branding and customized
-                merchandise. From the first sketch to the final delivery, we make
-                your brand something people can see, wear, hold and remember.
+                {site.description}
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <SiteButton href="/services" variant="ink" size="md">
-                  Explore our services
+                  Explore Our Services
                 </SiteButton>
                 <SiteButton href="/quote" variant="outline" size="md">
-                  Request a free quote
+                  Request a Quotation
                 </SiteButton>
               </div>
               <div className="mt-10 flex items-center gap-4">
@@ -197,10 +197,9 @@ export default async function HomePage() {
                     </span>
                   ))}
                 </div>
-                <p className="text-[11px] leading-relaxed text-stone">
-                  Trusted by teams, founders
-                  <br />
-                  and institutions across Kenya.
+                <p className="max-w-[15rem] text-[11px] leading-relaxed text-stone">
+                  Serving SMEs, corporates, NGOs, institutions and entrepreneurs
+                  across Kenya.
                 </p>
               </div>
             </div>
@@ -214,9 +213,9 @@ export default async function HomePage() {
                 />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent p-5 sm:p-7">
                   <p className="max-w-xs text-[10px] font-semibold uppercase leading-relaxed tracking-[0.16em] text-paper/80">
-                    Apparel · Packaging · Stationery
+                    Design · Print · Branding
                     <br />
-                    One studio, end to end.
+                    One studio, from concept to delivery.
                   </p>
                   <span className="hidden border border-paper/25 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.15em] text-paper/80 sm:block">
                     Selected work / 2026
@@ -247,11 +246,11 @@ export default async function HomePage() {
       <section className="paper-grain relative py-20 lg:py-28">
         <div className="container-wide relative z-10 grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            <p className="eyebrow">The studio</p>
+            <p className="eyebrow">About JS CREATIVES</p>
             <h2 className="display-title mt-6 max-w-xl text-ink">
-              More than print.
+              Beyond Printing.
               <br />
-              A brand made <span className="text-gold-deep">tangible.</span>
+              Building Brands That <span className="text-gold-deep">Stand Out.</span>
             </h2>
           </Reveal>
           <Reveal className="lg:col-span-7" delay={100}>
@@ -261,22 +260,46 @@ export default async function HomePage() {
               customer opens and the banner they remember.
             </p>
             <p className="mt-5 max-w-2xl text-sm leading-[1.85] text-stone">
-              JsCreatives brings design, print and production under one roof so
-              every piece feels like it belongs to the same story. We work with
-              individuals, businesses, organizations and institutions to turn
-              ideas into well-finished things that carry your name with confidence.
+              JS CREATIVES is a creative design, printing and branding solutions
+              company based in Nairobi, Kenya. We partner with businesses,
+              corporate organizations, institutions, entrepreneurs and individuals
+              to deliver high-quality visual communication and customized brand
+              solutions.
             </p>
             <Link
               href="/about"
               className="link-line mt-7 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink"
             >
-              More about JsCreatives
+              More about JS CREATIVES
               <ArrowUpRight className="h-3.5 w-3.5 text-gold" />
             </Link>
           </Reveal>
         </div>
 
-        <div className="container-wide relative z-10 mt-16 grid grid-cols-2 gap-y-8 border-y border-line py-8 sm:grid-cols-4 lg:mt-20">
+        <div className="container-wide relative z-10 mt-14 grid gap-8 border-t border-line pt-8 lg:mt-16 lg:grid-cols-3 lg:gap-12">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-deep">
+              Our mission
+            </p>
+            <p className="mt-3 max-w-sm text-[13px] leading-[1.8] text-stone">{site.mission}</p>
+          </div>
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-deep">
+              Our vision
+            </p>
+            <p className="mt-3 max-w-sm text-[13px] leading-[1.8] text-stone">{site.vision}</p>
+          </div>
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-deep">
+              Our values
+            </p>
+            <p className="mt-3 max-w-sm text-[13px] leading-[1.8] text-stone">
+              {coreValues.map((value) => value.title).join(" · ")}
+            </p>
+          </div>
+        </div>
+
+        <div className="container-wide relative z-10 mt-12 grid grid-cols-2 gap-y-8 border-y border-line py-8 sm:grid-cols-4">
           {stats.map((stat) => (
             <div key={stat.label} className="px-1 sm:px-6 sm:first:pl-0">
               <p className="font-display text-[clamp(2.3rem,4vw,3.6rem)] font-medium leading-none tracking-[-0.05em] text-ink">
@@ -294,15 +317,15 @@ export default async function HomePage() {
         <div className="container-wide">
           <Reveal>
             <SectionHeading
-              eyebrow="What we do"
+              eyebrow="Our Services"
               title={
                 <>
-                  One studio for everything
+                  Integrated Creative,
                   <br />
-                  your brand <span className="text-gold-deep">touches.</span>
+                  Printing &amp; Branding <span className="text-gold-deep">Solutions.</span>
                 </>
               }
-              description="Design, print, branding and merchandise, produced with one team and one standard of finish."
+              description="Six comprehensive service categories, from concept development and design to printing, customization and final production."
               link={{ href: "/services", label: "All services" }}
             />
           </Reveal>
@@ -342,20 +365,67 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section className="border-y border-line bg-paper-deep py-20 lg:py-28">
+        <div className="container-wide">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Our Products"
+              title={
+                <>
+                  Products That Represent
+                  <br />
+                  Your <span className="text-gold-deep">Brand.</span>
+                </>
+              }
+              description="Quality Products. Exceptional Brand Experiences. Explore our extensive range of customizable products, carefully selected to support corporate identity, marketing, promotions, gifting and everyday business operations."
+              link={{ href: "/products", label: "Browse Products" }}
+            />
+          </Reveal>
+
+          <div className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {products.map((product, index) => (
+              <Reveal key={product.slug} delay={index * 70}>
+                <ProductCard product={product} />
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-12 border-t border-line pt-8">
+            <p className="max-w-3xl font-display text-[clamp(1.35rem,2.5vw,2rem)] font-medium leading-[1.15] tracking-[-0.035em] text-ink">
+              Every product is an opportunity to communicate your brand with{" "}
+              <span className="text-gold-deep">consistency and distinction.</span>
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone">
+                Product categories
+              </span>
+              {PRODUCT_CATEGORIES.map((category) => (
+                <Link
+                  key={category}
+                  href="/products"
+                  className="text-[12px] text-ink transition-colors hover:text-gold-deep"
+                >
+                  {CATEGORY_LABELS[category]}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="py-20 lg:py-28">
         <div className="container-wide">
           <Reveal>
             <SectionHeading
-              eyebrow="Selected work"
+              eyebrow="Our Portfolio"
               title={
                 <>
-                  Work that leaves
-                  <br />
-                  a <span className="text-gold-deep">mark.</span>
+                  A Portfolio of Creativity
+                  <br />& <span className="text-gold-deep">Excellence.</span>
                 </>
               }
-              description="A look at recent branding, packaging, merchandise and print projects produced in the studio."
-              link={{ href: "/portfolio", label: "View portfolio" }}
+              description="Our work spans brand identity, apparel, promotional printing, event branding, signage, customized gifts and packaging."
+              link={{ href: "/portfolio", label: "View Portfolio" }}
             />
           </Reveal>
 
@@ -409,127 +479,20 @@ export default async function HomePage() {
 
       <BrandingJourneys stories={stories} compact />
 
-      <section className="border-y border-line bg-paper-deep py-20 lg:py-28">
-        <div className="container-wide">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Our products"
-              title={
-                <>
-                  Branded, built,
-                  <br />
-                  <span className="text-gold-deep">delivered.</span>
-                </>
-              }
-              description="Seven product categories, made to order. Pick a starting point or tell us what you have in mind."
-              link={{ href: "/products", label: "Browse products" }}
-            />
-          </Reveal>
-
-          <div className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {products.map((product, index) => (
-              <Reveal key={product.slug} delay={index * 70}>
-                <ProductCard product={product} />
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-8">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone">
-              Also available
-            </span>
-            {[
-              "Apparel",
-              "Office",
-              "Promotional",
-              "Bags",
-              "Marketing",
-              "Events",
-              "Gifts",
-            ].map((label) => (
-              <Link
-                key={label}
-                href="/products"
-                className="text-[12px] text-ink transition-colors hover:text-gold-deep"
-              >
-                {label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden bg-ink py-20 text-paper lg:py-28">
-        <div className="pointer-events-none absolute inset-0 grain-layer opacity-[0.06]" aria-hidden="true" />
-        <div className="container-wide relative z-10 grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden">
-              <SiteMedia
-                media={studioImage}
-                sizes="(max-width: 1024px) 100vw, 42vw"
-              />
-              <div className="absolute inset-0 ring-1 ring-inset ring-paper/10" />
-              <div className="absolute bottom-4 left-4 bg-paper/95 px-4 py-3 text-ink">
-                <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-gold-deep">
-                  In the studio
-                </p>
-                <p className="mt-1 font-display text-sm font-medium">Design to delivery, handled.</p>
-              </div>
-            </div>
-          </Reveal>
-
-          <div className="lg:col-span-7">
-            <Reveal>
-              <p className="eyebrow text-gold-soft">How it works</p>
-              <h2 className="display-title mt-6 max-w-2xl text-paper">
-                From brief to delivery,
-                <br />
-                without the <span className="text-gold-soft">guesswork.</span>
-              </h2>
-            </Reveal>
-
-            <div className="mt-10 divide-y divide-paper/12 border-t border-paper/12">
-              {homeProcess.map((step, index) => (
-                <Reveal key={step.step} delay={index * 60}>
-                  <div className="grid grid-cols-[auto_1fr] gap-5 py-6 sm:grid-cols-[auto_1fr_auto] sm:items-start sm:gap-7">
-                    <span className="font-display text-[13px] font-medium tracking-[0.05em] text-gold-soft">
-                      {step.step}
-                    </span>
-                    <div>
-                      <h3 className="font-display text-[19px] font-medium tracking-[-0.02em] text-paper">
-                        {step.title}
-                      </h3>
-                      <p className="mt-1.5 max-w-lg text-[13px] leading-relaxed text-paper/55">
-                        {step.description}
-                      </p>
-                    </div>
-                    <ArrowRight className="mt-1 hidden h-4 w-4 text-paper/25 sm:block" />
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-
-            <SiteButton href="/how-it-works" variant="light" size="md" className="mt-8">
-              See the full process
-            </SiteButton>
-          </div>
-        </div>
-      </section>
-
       <section className="py-20 lg:py-28">
         <div className="container-wide">
           <Reveal>
             <SectionHeading
-              eyebrow="Why JsCreatives"
+              eyebrow="Why Choose JS CREATIVES"
               title={
                 <>
-                  Good work. Done
+                  Excellence in
                   <br />
-                  <span className="text-gold-deep">properly.</span>
+                  Every <span className="text-gold-deep">Detail.</span>
                 </>
               }
-              description="The things our clients count on, from the first quote to the last box on the delivery van."
-              link={{ href: "/about", label: "About us" }}
+              description="Seven reasons businesses, institutions and individuals choose JS CREATIVES as their creative, printing and branding partner."
+              link={{ href: "/about", label: "About Us" }}
             />
           </Reveal>
 
@@ -559,44 +522,64 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-paper-deep py-20 lg:py-28">
-        <div className="container-wide">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Client words"
-              title={
-                <>
-                  The work speaks.
-                  <br />
-                  So do the <span className="text-gold-deep">people.</span>
-                </>
-              }
-              description="A few words from teams we have branded, dressed, printed for and delivered to."
-            />
+      <section className="relative overflow-hidden bg-ink py-20 text-paper lg:py-28">
+        <div className="pointer-events-none absolute inset-0 grain-layer opacity-[0.06]" aria-hidden="true" />
+        <div className="container-wide relative z-10 grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <div className="relative aspect-[4/5] overflow-hidden">
+              <SiteMedia
+                media={studioImage}
+                sizes="(max-width: 1024px) 100vw, 42vw"
+              />
+              <div className="absolute inset-0 ring-1 ring-inset ring-paper/10" />
+              <div className="absolute bottom-4 left-4 bg-paper/95 px-4 py-3 text-ink">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-gold-deep">
+                  In the studio
+                </p>
+                <p className="mt-1 font-display text-sm font-medium">Design to delivery, handled.</p>
+              </div>
+            </div>
           </Reveal>
 
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
-            {testimonials.slice(0, 3).map((testimonial, index) => (
-              <Reveal key={testimonial.name} delay={index * 80}>
-                <figure className="flex h-full flex-col border-t border-line-dark pt-6">
-                  <Quote className="h-7 w-7 text-gold/70" strokeWidth={1.2} />
-                  <blockquote className="mt-6 flex-1 font-display text-[19px] font-normal leading-[1.55] tracking-[-0.015em] text-ink-soft">
-                    &ldquo;{testimonial.quote}&rdquo;
-                  </blockquote>
-                  <figcaption className="mt-8 border-t border-line pt-5">
-                    <p className="text-[12px] font-semibold text-ink">{testimonial.name}</p>
-                    <p className="mt-1 text-[11px] text-stone">
-                      {testimonial.role}, {testimonial.company}
-                    </p>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
+          <div className="lg:col-span-7">
+            <Reveal>
+              <p className="eyebrow text-gold-soft">How It Works</p>
+              <h2 className="display-title mt-6 max-w-2xl text-paper">
+                A Seamless Journey
+                <br />
+                From Concept to <span className="text-gold-soft">Completion.</span>
+              </h2>
+            </Reveal>
+
+            <div className="mt-10 divide-y divide-paper/12 border-t border-paper/12">
+              {homeProcess.map((step, index) => (
+                <Reveal key={step.step} delay={index * 60}>
+                  <div className="grid grid-cols-[auto_1fr] gap-5 py-6 sm:grid-cols-[auto_1fr_auto] sm:items-start sm:gap-7">
+                    <span className="font-display text-[13px] font-medium tracking-[0.05em] text-gold-soft">
+                      {step.step}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-[19px] font-medium tracking-[-0.02em] text-paper">
+                        {step.title}
+                      </h3>
+                      <p className="mt-1.5 max-w-lg text-[13px] leading-relaxed text-paper/55">
+                        {step.description}
+                      </p>
+                    </div>
+                    <ArrowRight className="mt-1 hidden h-4 w-4 text-paper/25 sm:block" />
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+
+            <SiteButton href="/how-it-works" variant="light" size="md" className="mt-8">
+              See the Full Process
+            </SiteButton>
           </div>
         </div>
       </section>
 
-      <section className="py-20 lg:py-28">
+      <section className="border-t border-line py-20 lg:py-28">
         <div className="container-wide">
           <Reveal>
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -652,19 +635,19 @@ export default async function HomePage() {
       <section className="border-t border-line py-16 lg:py-20">
         <div className="container-wide flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div>
-            <p className="eyebrow">Ready when you are</p>
+            <p className="eyebrow">Contact Us</p>
             <h2 className="display-subtitle mt-5 max-w-2xl text-ink">
-              Tell us what you need printed,
+              Let&apos;s Build a Brand Presence
               <br />
-              branded or <span className="text-gold-deep">delivered.</span>
+              That <span className="text-gold-deep">Commands Attention.</span>
             </h2>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <SiteButton href="/quote" variant="ink" size="lg">
-              Request a quote
+              Request a Quotation
             </SiteButton>
             <SiteButton href="/contact" variant="outline" size="lg">
-              Contact the studio
+              Talk to Our Team
             </SiteButton>
           </div>
         </div>

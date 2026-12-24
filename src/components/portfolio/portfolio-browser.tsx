@@ -22,6 +22,16 @@ const aspectClass: Record<NonNullable<PortfolioItem["size"]>, string> = {
   normal: "aspect-square",
 };
 
+const quoteServiceByCategory: Record<PortfolioCategory, string> = {
+  "Corporate Branding": "Corporate & Institutional Branding",
+  "Apparel & Merchandise": "Customized Merchandise",
+  "Promotional Printing": "Professional Printing Solutions",
+  "Event Branding": "Event & Exhibition Branding",
+  "Signage & Large Format": "Corporate & Institutional Branding",
+  "Customized Gifts": "Customized Merchandise",
+  "Packaging & Product Branding": "Professional Printing Solutions",
+};
+
 export function PortfolioBrowser({
   items = portfolioItems,
 }: {
@@ -223,12 +233,10 @@ export function PortfolioBrowser({
                 </div>
 
                 <Link
-                  href={`/quote?service=${encodeURIComponent(selected.category)}&product=${encodeURIComponent(
-                    selected.title
-                  )}`}
+                  href={`/quote?service=${encodeURIComponent(quoteServiceByCategory[selected.category])}&product=${encodeURIComponent(selected.title)}`}
                   className="group mt-8 inline-flex items-center gap-3 bg-ink px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-paper transition-colors hover:bg-gold hover:text-ink"
                 >
-                  Request something similar
+                  Request a Quotation
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>
               </div>

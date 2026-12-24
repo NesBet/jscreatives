@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { PRODUCT_CATEGORIES, PRINT_METHODS } from '@/constants'
 
-// E.164 phone, e.g. +254780237794
+// E.164 phone, e.g. +254792232027
 export const phoneSchema = z
   .string()
   .regex(/^\+[1-9]\d{7,14}$/, 'Enter a valid phone number with country code')
