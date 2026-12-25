@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ArrowUpRight, Check, Loader2, Paperclip, X } from "lucide-react";
-import { CATALOG } from "@/content/catalog";
 import { serviceOptions } from "@/content/services";
 import { whatsappUrl } from "@/content/site";
 
@@ -21,7 +20,13 @@ const labelClass = "mb-2 block text-[10px] font-semibold uppercase tracking-[0.1
 
 const MAX_FILE_SIZE = 8 * 1024 * 1024;
 
-export function QuoteForm({ defaults = {} }: { defaults?: QuoteDefaults }) {
+export function QuoteForm({
+  defaults = {},
+  productNames = [],
+}: {
+  defaults?: QuoteDefaults;
+  productNames?: string[];
+}) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
   const [error, setError] = useState("");
   const [successName, setSuccessName] = useState("");
@@ -245,8 +250,8 @@ export function QuoteForm({ defaults = {} }: { defaults?: QuoteDefaults }) {
               className={inputClass}
             />
             <datalist id="quote-product-options">
-              {CATALOG.map((product) => (
-                <option key={product.slug} value={product.name} />
+              {productNames.map((name, index) => (
+                <option key={`${name}-${index}`} value={name} />
               ))}
             </datalist>
           </div>

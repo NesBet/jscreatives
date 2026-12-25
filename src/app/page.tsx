@@ -18,12 +18,8 @@ import { Reveal } from "@/components/ui/reveal";
 import { ProductCard } from "@/components/site/product-card";
 import { SiteMedia } from "@/components/site/site-media";
 import { BrandingJourneys } from "@/components/portfolio/branding-journeys";
-import { CATALOG } from "@/content/catalog";
 import { portfolioItems } from "@/content/portfolio";
-import {
-  getProductMediaMap,
-  resolveProductMedia,
-} from "@/lib/product-media";
+import { getStorefrontProducts } from "@/lib/storefront-products";
 import { getSiteImageMap, resolveSiteImage } from "@/lib/site-images";
 import { getPublishedCaseStudies } from "@/lib/case-studies";
 import { services } from "@/content/services";
@@ -58,23 +54,19 @@ const whyIcons = {
   detail: Eye,
 } as const;
 
-const featuredSlugs = [
-  "signature-branded-t-shirt",
-  "heavyweight-branded-hoodie",
-  "non-woven-tote-bag",
-  "premium-business-cards",
-];
-
-const featuredProducts = featuredSlugs
-  .map((slug) => CATALOG.find((product) => product.slug === slug))
-  .filter((product): product is (typeof CATALOG)[number] => Boolean(product));
-
 const featuredWorkIds = [
   "orbit-launch-merch",
   "kiri-packaging",
   "mara-signage",
   "nova-team-kit",
   "asali-labels",
+];
+
+const preferredFeaturedSlugs = [
+  "signature-branded-t-shirt",
+  "heavyweight-branded-hoodie",
+  "non-woven-tote-bag",
+  "premium-business-cards",
 ];
 
 const featuredWork = featuredWorkIds
@@ -93,9 +85,15 @@ const disciplines = [
 ];
 
 export default async function HomePage() {
-  const [images, productMedia] = await Promise.all([
-    getSiteImageMap(),
-    getProductMediaMap(featuredProducts.map((product) => product.slug)),
+  const images = await getSiteImageMap();
+  const [products, stories] = await Promise.all([
+    getStorefrontProducts({
+      featured: true,
+      limit: 4,
+      preferredSlugs: preferredFeaturedSlugs,
+      siteImages: images,
+    }),
+    getPublishedCaseStudies({ limit: 3, featuredOnly: true }),
   ]);
   const logo = resolveSiteImage(images, "brand:logo");
   const heroCollage = resolveSiteImage(images, "home:hero-collage");
@@ -103,16 +101,6 @@ export default async function HomePage() {
   const trustAvatars = [1, 2, 3].map((index) =>
     resolveSiteImage(images, `home:trust-avatar-${index}`)
   );
-  const products = featuredProducts.map((product) => {
-    const siteMedia = resolveSiteImage(
-      images,
-      `product:${product.slug}:image`
-    );
-    return {
-      ...product,
-      media: resolveProductMedia(siteMedia, productMedia.get(product.slug)),
-    };
-  });
   const work = featuredWork.map((item) => {
     const media = resolveSiteImage(images, `portfolio:${item.id}:image`);
     return { ...item, media, imageAlt: media.altText };
@@ -125,7 +113,6 @@ export default async function HomePage() {
     ...service,
     media: resolveSiteImage(images, `service:${service.slug}:image`),
   }));
-  const stories = await getPublishedCaseStudies({ limit: 3, featuredOnly: true });
 
   return (
     <>

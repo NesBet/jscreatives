@@ -3,52 +3,25 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check, PackageCheck, ShieldCheck, Timer } from "lucide-react";
 import { ProductQuotePanel } from "@/components/products/product-quote-panel";
-import {
-  ImageCarousel,
-  type CarouselMedia,
-} from "@/components/products/image-carousel";
+import { ImageCarousel } from "@/components/products/image-carousel";
 import { ProductCard } from "@/components/site/product-card";
 import { Reveal } from "@/components/ui/reveal";
-import { CATALOG, getCatalogProduct } from "@/content/catalog";
 import { site } from "@/content/site";
 import { categoryLabel, printMethodLabel } from "@/constants";
-import { prisma } from "@/lib/prisma";
 import {
-  getProductMediaMap,
-  resolveProductMedia,
-} from "@/lib/product-media";
-import { getSiteImageMap, resolveSiteImage } from "@/lib/site-images";
+  getStorefrontProduct,
+  getStorefrontProducts,
+} from "@/lib/storefront-products";
+import { getSiteImageMap } from "@/lib/site-images";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return CATALOG.map((product) => ({ slug: product.slug }));
-}
-
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const catalogProduct = getCatalogProduct(slug);
-  if (!catalogProduct) return {};
-
-  const [images, productMedia] = await Promise.all([
-    getSiteImageMap(),
-    getProductMediaMap([catalogProduct.slug]),
-  ]);
-  const fallback = resolveSiteImage(
-    images,
-    `product:${catalogProduct.slug}:image`
-  );
-  const media = resolveProductMedia(
-    fallback,
-    productMedia.get(catalogProduct.slug)
-  );
-  const product = {
-    ...catalogProduct,
-    image:
-      media.mediaKind === "IMAGE" && media.url ? media.url : fallback.url,
-  };
+  const product = await getStorefrontProduct(slug);
+  if (!product) return {};
 
   return {
     title: product.name,
@@ -66,78 +39,15 @@ export const dynamic = "force-dynamic";
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const catalogProduct = getCatalogProduct(slug);
-  if (!catalogProduct) notFound();
-
   const images = await getSiteImageMap();
-  const fallback = resolveSiteImage(images, `product:${catalogProduct.slug}:image`);
-  const storedImages = await prisma.product
-    .findUnique({
-      where: { slug },
-      select: {
-        images: {
-          orderBy: { sortOrder: "asc" },
-          select: {
-            id: true,
-            mediaKind: true,
-            url: true,
-            embedUrl: true,
-            altText: true,
-          },
-        },
-      },
-    })
-    .catch(() => null);
+  const product = await getStorefrontProduct(slug, images);
+  if (!product) notFound();
 
-  const storedMedia = (storedImages?.images ?? []).filter(
-    (image) => image.url || image.embedUrl
-  );
-  const carouselItems: CarouselMedia[] = fallback.isOverride
-    ? [
-        {
-          mediaKind: fallback.mediaKind,
-          url: fallback.url,
-          embedUrl: fallback.embedUrl,
-          altText: fallback.altText,
-        },
-      ]
-    : storedMedia.length > 0
-      ? storedMedia.map((image) => ({
-          id: image.id,
-          mediaKind: image.mediaKind,
-          url: image.url,
-          embedUrl: image.embedUrl,
-          altText: image.altText || catalogProduct.name,
-        }))
-      : [
-          {
-            mediaKind: fallback.mediaKind,
-            url: fallback.url,
-            embedUrl: fallback.embedUrl,
-            altText: fallback.altText,
-          },
-        ];
-
-  const primaryMedia = resolveProductMedia(fallback, storedMedia[0]);
-  const product = {
-    ...catalogProduct,
-    image:
-      primaryMedia.mediaKind === "IMAGE" && primaryMedia.url
-        ? primaryMedia.url
-        : fallback.url,
-  };
-  const relatedProducts = CATALOG.filter(
-    (item) => item.category === product.category && item.slug !== product.slug
-  ).slice(0, 4);
-  const relatedMedia = await getProductMediaMap(
-    relatedProducts.map((item) => item.slug)
-  );
-  const related = relatedProducts.map((item) => {
-    const siteMedia = resolveSiteImage(images, `product:${item.slug}:image`);
-    return {
-      ...item,
-      media: resolveProductMedia(siteMedia, relatedMedia.get(item.slug)),
-    };
+  const related = await getStorefrontProducts({
+    category: product.category,
+    excludeSlug: product.slug,
+    limit: 4,
+    siteImages: images,
   });
 
   const schema = {
@@ -189,7 +99,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         <div className="container-wide grid gap-10 pb-14 pt-8 lg:grid-cols-12 lg:gap-14 lg:pb-20 lg:pt-10">
           <div className="lg:col-span-6">
             <div className="relative lg:sticky lg:top-28">
-              <ImageCarousel items={carouselItems} />
+              <ImageCarousel items={product.gallery} />
               <span className="pointer-events-none absolute left-4 top-4 bg-paper/90 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink">
                 {categoryLabel(product.category)}
               </span>

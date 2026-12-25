@@ -5,6 +5,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { QuoteForm, type QuoteDefaults } from "@/components/site/quote-form";
 import { Reveal } from "@/components/ui/reveal";
 import { site, whatsappUrl } from "@/content/site";
+import { getStorefrontProductNames } from "@/lib/storefront-products";
 
 export const metadata: Metadata = {
   title: "Request a Quotation",
@@ -22,7 +23,10 @@ function first(value: string | string[] | undefined): string | undefined {
 }
 
 export default async function QuotePage({ searchParams }: QuotePageProps) {
-  const params = await searchParams;
+  const [params, productNames] = await Promise.all([
+    searchParams,
+    getStorefrontProductNames(),
+  ]);
 
   const defaults: QuoteDefaults = {
     service: first(params.service),
@@ -144,7 +148,7 @@ export default async function QuotePage({ searchParams }: QuotePageProps) {
           </Reveal>
 
           <Reveal className="lg:col-span-8" delay={80}>
-            <QuoteForm defaults={defaults} />
+            <QuoteForm defaults={defaults} productNames={productNames} />
           </Reveal>
         </div>
       </section>

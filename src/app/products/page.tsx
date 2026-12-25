@@ -3,11 +3,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { SiteButton } from "@/components/ui/site-button";
 import { Reveal } from "@/components/ui/reveal";
 import { CatalogBrowser } from "@/components/catalog/catalog-browser";
-import { CATALOG } from "@/content/catalog";
-import {
-  getProductMediaMap,
-  resolveProductMedia,
-} from "@/lib/product-media";
+import { getStorefrontProducts } from "@/lib/storefront-products";
 import { getSiteImageMap, resolveSiteImage } from "@/lib/site-images";
 
 export const dynamic = "force-dynamic";
@@ -38,21 +34,9 @@ const orderingSteps = [
 ];
 
 export default async function ProductsPage() {
-  const [images, productMedia] = await Promise.all([
-    getSiteImageMap(),
-    getProductMediaMap(CATALOG.map((product) => product.slug)),
-  ]);
+  const images = await getSiteImageMap();
+  const products = await getStorefrontProducts({ siteImages: images });
   const hero = resolveSiteImage(images, "products:hero");
-  const products = CATALOG.map((product) => {
-    const siteMedia = resolveSiteImage(
-      images,
-      `product:${product.slug}:image`
-    );
-    return {
-      ...product,
-      media: resolveProductMedia(siteMedia, productMedia.get(product.slug)),
-    };
-  });
 
   return (
     <>
