@@ -382,19 +382,21 @@ export default async function HomePage() {
               Every product is an opportunity to communicate your brand with{" "}
               <span className="text-gold-deep">consistency and distinction.</span>
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone">
+            <div className="mt-7 border-t border-line pt-6">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone">
                 Product categories
-              </span>
-              {PRODUCT_CATEGORIES.map((category) => (
-                <Link
-                  key={category}
-                  href="/products"
-                  className="text-[12px] text-ink transition-colors hover:text-gold-deep"
-                >
-                  {CATEGORY_LABELS[category]}
-                </Link>
-              ))}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+                {PRODUCT_CATEGORIES.map((category) => (
+                  <Link
+                    key={category}
+                    href="/products"
+                    className="whitespace-nowrap text-[12px] leading-snug text-ink transition-colors hover:text-gold-deep"
+                  >
+                    {CATEGORY_LABELS[category]}
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </div>
